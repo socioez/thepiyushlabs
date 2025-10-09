@@ -69,7 +69,7 @@ async function getFileUrl(fileId: string): Promise<string> {
   throw new Error('Failed to get file URL');
 }
 
-async function handleStart(chatId: number, userId: number, firstName: string) {
+async function handleStart(chatId: number, userId: number, firstName: string, username?: string) {
   // Check if user exists
   const [existingUser] = await db
     .select()
@@ -78,13 +78,14 @@ async function handleStart(chatId: number, userId: number, firstName: string) {
     .limit(1);
 
   if (!existingUser) {
-    // Create new user with Free plan
+    // Create new user with Free plan - let database auto-generate ID
     await db.insert(users).values({
-      id: `user_${Date.now()}_${userId}`,
       telegramId: userId.toString(),
-      firstName,
+      username: username || null,
+      firstName: firstName,
       plan: 'free',
-      videosRemaining: 5,
+      videosUsed: 0,
+      videosLimit: 5,
       subscriptionStatus: 'active',
       createdAt: new Date(),
       updatedAt: new Date(),
@@ -98,111 +99,31 @@ async function handleStart(chatId: number, userId: number, firstName: string) {
       `• 5 videos per month\n` +
       `• 720p quality\n` +
       `• AI-powered captions\n\n` +
-      `📸 *Get Started:*\n` +
-      `Send me a product photo and I'll create a cinematic video for you!\n\n` +
-      `💡 Use /help to see all commands`
+      `📸 *How to get started:*\n` +
+      `1. Send me a product photo\n` +
+      `2. I'll generate a cinematic caption\n` +
+      `3. Approve or edit the caption\n` +
+      `4. Get your stunning video!\n\n` +
+      `Ready to create your first video? Send me a photo! 📷`
     );
   } else {
     await sendTelegramMessage(
       chatId,
-      `👋 *Welcome back, ${firstName}!*\n\n` +
-      `📊 *Your Account:*\n` +
-      `• Plan: ${existingUser.plan.toUpperCase()}\n` +
-      `• Videos Remaining: ${existingUser.videosRemaining}\n\n` +
-      `📸 Send me a photo to create a video!\n` +
-      `💡 Use /help for more commands`
+      `👋 Welcome back, ${firstName}!\n\n` +
+      `You have *${existingUser.videosLimit - existingUser.videosUsed} videos* remaining this month.\n\n` +
+      `Send me a product photo to create a stunning video! 📷`
     );
   }
 }
 
-async function handleHelp(chatId: number) {
-  await sendTelegramMessage(
-    chatId,
-    `🤖 *ThePiyushLabs Bot Commands*\n\n` +
-    `📸 *Creating Videos:*\n` +
-    `• Send a photo → I'll generate a cinematic video\n` +
-    `• /new → Start a new video creation\n\n` +
-    `📊 *Account Management:*\n` +
-    `• /status → Check your account status\n` +
-    `• /history → View your recent videos\n\n` +
-    `ℹ️ *Information:*\n` +
-    `• /help → Show this help message\n` +
-    `• /start → Restart the bot\n\n` +
-    `💡 *How It Works:*\n` +
-    `1. Send me a product photo\n` +
-    `2. I'll generate a cinematic caption\n` +
-    `3. Review and edit the caption if needed\n` +
-    `4. I'll create your video!\n\n` +
-    `Need help? Contact: thatsocialmediamarketer@gmail.com`
-  );
-}
-
-async function handleStatus(chatId: number, userId: number) {
-  const [user] = await db
-    .select()
-    .from(users)
-    .where(eq(users.telegramId, userId.toString()))
-    .limit(1);
-
-  if (!user) {
-    await sendTelegramMessage(chatId, '❌ User not found. Please use /start first.');
-    return;
-  }
-
-  const planEmoji = user.plan === 'enterprise' ? '💎' : user.plan === 'pro' ? '⭐' : '🆓';
-  
-  await sendTelegramMessage(
-    chatId,
-    `📊 *Your Account Status*\n\n` +
-    `${planEmoji} *Plan:* ${user.plan.toUpperCase()}\n` +
-    `🎬 *Videos Remaining:* ${user.videosRemaining}\n` +
-    `📅 *Member Since:* ${user.createdAt.toLocaleDateString()}\n\n` +
-    `${user.plan === 'free' ? '⬆️ Upgrade to Pro for 50 videos/month and 1080p quality!' : '✨ Enjoying your plan!'}`
-  );
-}
-
-async function handleHistory(chatId: number, userId: number) {
-  const [user] = await db
-    .select()
-    .from(users)
-    .where(eq(users.telegramId, userId.toString()))
-    .limit(1);
-
-  if (!user) {
-    await sendTelegramMessage(chatId, '❌ User not found. Please use /start first.');
-    return;
-  }
-
-  const userVideos = await db
-    .select()
-    .from(videos)
-    .where(eq(videos.userId, user.id))
-    .orderBy(videos.createdAt)
-    .limit(5);
-
-  if (userVideos.length === 0) {
-    await sendTelegramMessage(
-      chatId,
-      `📭 *No videos yet!*\n\nSend me a product photo to create your first cinematic video!`
-    );
-    return;
-  }
-
-  let message = `🎬 *Your Recent Videos*\n\n`;
-  
-  userVideos.forEach((video, index) => {
-    const statusEmoji = video.status === 'completed' ? '✅' : video.status === 'processing' ? '⏳' : '❌';
-    message += `${index + 1}. ${statusEmoji} ${video.status.toUpperCase()}\n`;
-    message += `   Caption: "${video.caption?.substring(0, 50)}..."\n`;
-    message += `   Created: ${video.createdAt.toLocaleDateString()}\n\n`;
-  });
-
-  await sendTelegramMessage(chatId, message);
-}
-
-async function handlePhoto(chatId: number, userId: number, photo: any[]) {
+async function handlePhoto(
+  chatId: number,
+  userId: number,
+  photoFileId: string,
+  messageId: number
+) {
   try {
-    // Get user
+    // Check user's remaining videos
     const [user] = await db
       .select()
       .from(users)
@@ -210,83 +131,103 @@ async function handlePhoto(chatId: number, userId: number, photo: any[]) {
       .limit(1);
 
     if (!user) {
-      await sendTelegramMessage(chatId, '❌ Please use /start first to register.');
+      await sendTelegramMessage(chatId, 'Please send /start first to register!');
       return;
     }
 
-    // Check if user has videos remaining
-    if (user.videosRemaining <= 0) {
+    if (user.videosUsed >= user.videosLimit) {
       await sendTelegramMessage(
         chatId,
-        `❌ *No videos remaining!*\n\n` +
-        `You've used all your videos for this month.\n` +
-        `Upgrade to Pro for 50 videos/month!\n\n` +
-        `Contact: thatsocialmediamarketer@gmail.com`
+        `⚠️ You've reached your monthly limit of ${user.videosLimit} videos.\n\n` +
+        `Upgrade to Pro for unlimited videos! 🚀`
       );
       return;
     }
 
-    await sendTelegramMessage(chatId, '📸 *Photo received!* Analyzing and generating caption...');
+    await sendTelegramMessage(chatId, '📸 Photo received! Analyzing and generating caption...');
 
-    // Get the highest quality photo
-    const bestPhoto = photo[photo.length - 1];
-    const imageUrl = await getFileUrl(bestPhoto.file_id);
+    // Get photo URL
+    const photoUrl = await getFileUrl(photoFileId);
 
     // Generate caption using GPT-4o
-    await sendTelegramMessage(chatId, '🤖 *AI is analyzing your image...*');
-    const caption = await generateCaptionWithGPT4o(imageUrl);
+    const caption = await generateCaptionWithGPT4o(photoUrl);
 
     // Create video record
-    const videoId = `video_${Date.now()}_${userId}`;
-    await db.insert(videos).values({
-      id: videoId,
-      userId: user.id,
-      imageUrl,
-      caption,
-      status: 'pending',
-      quality: user.plan === 'enterprise' ? '4K' : user.plan === 'pro' ? '1080p' : '720p',
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    });
-
-    // Add to processing queue
-    await db.insert(processingQueue).values({
-      id: `queue_${Date.now()}_${userId}`,
-      videoId,
-      userId: user.id,
-      imageUrl,
-      caption,
-      priority: user.plan === 'enterprise' ? 3 : user.plan === 'pro' ? 2 : 1,
-      status: 'pending',
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    });
-
-    // Update user's remaining videos
-    await db
-      .update(users)
-      .set({
-        videosRemaining: user.videosRemaining - 1,
+    const [video] = await db
+      .insert(videos)
+      .values({
+        userId: user.id,
+        telegramFileId: photoFileId,
+        photoUrl,
+        caption,
+        status: 'pending_approval',
+        createdAt: new Date(),
         updatedAt: new Date(),
       })
-      .where(eq(users.id, user.id));
+      .returning();
 
+    // Send caption for approval
     await sendTelegramMessage(
       chatId,
-      `✨ *Caption Generated!*\n\n` +
-      `"${caption}"\n\n` +
-      `🎬 *Creating your video...*\n` +
-      `Quality: ${user.plan === 'enterprise' ? '4K' : user.plan === 'pro' ? '1080p' : '720p'}\n` +
-      `Estimated time: 30-60 seconds\n\n` +
-      `I'll send you the video when it's ready! 🚀`
+      `✨ *Generated Caption:*\n\n${caption}\n\n` +
+      `Do you want to use this caption?`,
+      {
+        reply_markup: {
+          inline_keyboard: [
+            [
+              { text: '✅ Approve', callback_data: `approve_${video.id}` },
+              { text: '✏️ Edit', callback_data: `edit_${video.id}` },
+            ],
+          ],
+        },
+      }
     );
-
   } catch (error) {
-    console.error('Error handling photo:', error);
+    console.error('Photo handling error:', error);
     await sendTelegramMessage(
       chatId,
-      '❌ *Error processing your photo.*\n\nPlease try again or contact support.'
+      '❌ Sorry, there was an error processing your photo. Please try again.'
     );
+  }
+}
+
+async function handleCallbackQuery(callbackQueryId: string, data: string, chatId: number, userId: number) {
+  try {
+    const [action, videoIdStr] = data.split('_');
+    const videoId = parseInt(videoIdStr);
+
+    if (action === 'approve') {
+      // Update video status and add to processing queue
+      await db
+        .update(videos)
+        .set({ status: 'queued', updatedAt: new Date() })
+        .where(eq(videos.id, videoId));
+
+      await db.insert(processingQueue).values({
+        videoId,
+        status: 'pending',
+        priority: 0,
+        retryCount: 0,
+        maxRetries: 3,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      });
+
+      await sendTelegramMessage(
+        chatId,
+        '✅ Caption approved! Your video is now in the queue.\n\n' +
+        'Processing usually takes 2-5 minutes. I\'ll send you the video when it\'s ready! 🎬'
+      );
+
+      // Answer callback query
+      await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/answerCallbackQuery`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ callback_query_id: callbackQueryId }),
+      });
+    }
+  } catch (error) {
+    console.error('Callback query error:', error);
   }
 }
 
@@ -294,41 +235,38 @@ export async function POST(request: NextRequest) {
   try {
     const update: TelegramUpdate = await request.json();
 
+    // Handle regular messages
     if (update.message) {
       const { message } = update;
       const chatId = message.chat.id;
       const userId = message.from.id;
       const firstName = message.from.first_name;
+      const username = message.from.username;
 
-      // Handle commands
-      if (message.text) {
-        const command = message.text.toLowerCase();
-
-        if (command === '/start') {
-          await handleStart(chatId, userId, firstName);
-        } else if (command === '/help') {
-          await handleHelp(chatId);
-        } else if (command === '/status') {
-          await handleStatus(chatId, userId);
-        } else if (command === '/history') {
-          await handleHistory(chatId, userId);
-        } else if (command === '/new') {
-          await sendTelegramMessage(
-            chatId,
-            '📸 *Ready to create a video!*\n\nSend me a product photo and I\'ll transform it into a cinematic video.'
-          );
-        } else {
-          await sendTelegramMessage(
-            chatId,
-            '❓ Unknown command. Use /help to see available commands.'
-          );
-        }
+      // Handle /start command
+      if (message.text === '/start') {
+        await handleStart(chatId, userId, firstName, username);
+        return NextResponse.json({ ok: true });
       }
 
-      // Handle photos
-      if (message.photo) {
-        await handlePhoto(chatId, userId, message.photo);
+      // Handle photo
+      if (message.photo && message.photo.length > 0) {
+        const largestPhoto = message.photo[message.photo.length - 1];
+        await handlePhoto(chatId, userId, largestPhoto.file_id, message.message_id);
+        return NextResponse.json({ ok: true });
       }
+    }
+
+    // Handle callback queries (button clicks)
+    if (update.callback_query) {
+      const { callback_query } = update;
+      await handleCallbackQuery(
+        callback_query.id,
+        callback_query.data,
+        callback_query.message.chat.id,
+        callback_query.from.id
+      );
+      return NextResponse.json({ ok: true });
     }
 
     return NextResponse.json({ ok: true });
