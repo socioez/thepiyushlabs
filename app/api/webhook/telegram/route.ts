@@ -158,7 +158,7 @@ async function handlePhoto(
       .values({
         userId: user.id,
         telegramFileId: photoFileId,
-        photoUrl,
+        originalImageUrl: photoUrl,
         caption,
         status: 'pending_approval',
         createdAt: new Date(),
