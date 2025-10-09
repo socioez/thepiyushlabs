@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
 }
 
 // Get webhook info
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     const info = await getWebhookInfo();
     
@@ -48,7 +48,7 @@ export async function GET(request: NextRequest) {
 }
 
 // Delete webhook
-export async function DELETE(request: NextRequest) {
+export async function DELETE() {
   try {
     const result = await deleteWebhook();
     

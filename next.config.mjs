@@ -6,6 +6,8 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  reactStrictMode: true,
+  swcMinify: true,
 }
 
-module.exports = nextConfig
+export default nextConfig

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyToken } from '@/lib/api/auth';
-import { getVideoById } from '@/lib/api/videos';
+import { getVideoStatus } from '@/lib/api/videos';
 
 export async function GET(request: NextRequest) {
   try {
@@ -32,41 +32,16 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const video = await getVideoById(parseInt(videoId));
-
-    if (!video) {
-      return NextResponse.json(
-        { error: 'Video not found' },
-        { status: 404 }
-      );
-    }
-
-    // Check if user owns this video
-    if (video.userId !== payload.userId) {
-      return NextResponse.json(
-        { error: 'Unauthorized' },
-        { status: 403 }
-      );
-    }
+    const video = await getVideoStatus(videoId);
 
     return NextResponse.json({
       success: true,
-      video: {
-        id: video.id,
-        status: video.status,
-        caption: video.caption,
-        editedCaption: video.editedCaption,
-        videoUrl: video.videoUrl,
-        quality: video.quality,
-        createdAt: video.createdAt,
-        completedAt: video.completedAt,
-        errorMessage: video.errorMessage,
-      },
+      video,
     });
-  } catch (error) {
+  } catch (error: any) {
     console.error('Get video status error:', error);
     return NextResponse.json(
-      { error: 'Failed to get video status' },
+      { error: error.message || 'Failed to get video status' },
       { status: 500 }
     );
   }

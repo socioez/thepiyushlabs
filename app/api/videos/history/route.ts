@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyToken } from '@/lib/api/auth';
-import { getUserVideos } from '@/lib/api/videos';
+import { getVideoHistory } from '@/lib/api/videos';
 
 export async function GET(request: NextRequest) {
   try {
@@ -22,27 +22,16 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const { searchParams } = new URL(request.url);
-    const limit = parseInt(searchParams.get('limit') || '20');
-
-    const videos = await getUserVideos(payload.userId, limit);
+    const videos = await getVideoHistory(payload.userId);
 
     return NextResponse.json({
       success: true,
-      videos: videos.map(v => ({
-        id: v.id,
-        status: v.status,
-        caption: v.caption,
-        videoUrl: v.videoUrl,
-        quality: v.quality,
-        createdAt: v.createdAt,
-        completedAt: v.completedAt,
-      })),
+      videos,
     });
-  } catch (error) {
+  } catch (error: any) {
     console.error('Get video history error:', error);
     return NextResponse.json(
-      { error: 'Failed to get video history' },
+      { error: error.message || 'Failed to get video history' },
       { status: 500 }
     );
   }

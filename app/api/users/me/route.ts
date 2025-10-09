@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyToken } from '@/lib/api/auth';
-import { db, users } from '@/lib/db';
+import { db } from '@/lib/db';
+import { users } from '@/lib/db/schema';
 import { eq } from 'drizzle-orm';
 
 export async function GET(request: NextRequest) {
@@ -44,19 +45,16 @@ export async function GET(request: NextRequest) {
         username: user.username,
         firstName: user.firstName,
         lastName: user.lastName,
-        email: user.email,
         plan: user.plan,
-        videosUsed: user.videosUsed,
+        videosGenerated: user.videosGenerated,
         videosLimit: user.videosLimit,
         subscriptionStatus: user.subscriptionStatus,
-        subscriptionEndsAt: user.subscriptionEndsAt,
-        createdAt: user.createdAt,
       },
     });
-  } catch (error) {
+  } catch (error: any) {
     console.error('Get user error:', error);
     return NextResponse.json(
-      { error: 'Failed to get user' },
+      { error: error.message || 'Failed to get user' },
       { status: 500 }
     );
   }

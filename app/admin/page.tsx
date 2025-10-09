@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { Database, Bot, Webhook, Users, Video, Activity } from 'lucide-react';
+import { Database, Bot, Webhook } from 'lucide-react';
 
 export default function AdminDashboard() {
   const [webhookInfo, setWebhookInfo] = useState<any>(null);
