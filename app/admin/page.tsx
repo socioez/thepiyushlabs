@@ -29,7 +29,7 @@ export default function AdminDashboard() {
       const response = await fetch('/api/admin/webhook', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url: webhookUrl })
+        body: JSON.stringify({ webhookUrl })
       });
       const data = await response.json();
       alert(data.success ? 'Webhook set successfully!' : 'Failed to set webhook');
