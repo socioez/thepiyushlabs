@@ -36,6 +36,16 @@ export async function processVideoJob(job: ProcessingJob): Promise<void> {
       })
       .where(eq(videos.id, videoId));
 
+    // Update queue status to processing
+    await db
+      .update(processingQueue)
+      .set({
+        status: 'processing',
+        startedAt: new Date(),
+        updatedAt: new Date(),
+      })
+      .where(eq(processingQueue.videoId, videoId));
+
     // Get quality settings based on user's plan
     const qualitySettings = getQualitySettings(plan);
 
@@ -48,28 +58,31 @@ export async function processVideoJob(job: ProcessingJob): Promise<void> {
       duration: 10, // 10 seconds default
     });
 
+    console.log(`✅ Video generated successfully: ${result.videoUrl}`);
+
     // Update video with result
     await db
       .update(videos)
       .set({
         status: 'completed',
         videoUrl: result.videoUrl,
-        thumbnailUrl: result.thumbnailUrl,
-        duration: result.duration,
+        telegramFileId: result.telegramFileId || null,
+        completedAt: new Date(),
         updatedAt: new Date(),
       })
       .where(eq(videos.id, videoId));
 
-    // Remove from processing queue
+    // Update queue status to completed
     await db
-      .delete(processingQueue)
+      .update(processingQueue)
+      .set({
+        status: 'completed',
+        completedAt: new Date(),
+        updatedAt: new Date(),
+      })
       .where(eq(processingQueue.videoId, videoId));
 
-    console.log(`✅ Video ${videoId} completed successfully`);
-
-    // TODO: Send notification to user via Telegram
-    // await sendTelegramNotification(userId, videoId, result.videoUrl);
-
+    console.log(`🎉 Video ${videoId} processing completed!`);
   } catch (error) {
     console.error(`❌ Error processing video ${videoId}:`, error);
 
@@ -87,8 +100,8 @@ export async function processVideoJob(job: ProcessingJob): Promise<void> {
       .update(processingQueue)
       .set({
         status: 'failed',
-        retryCount: db.$count(processingQueue.retryCount) + 1,
-        lastError: error instanceof Error ? error.message : 'Unknown error',
+        attempts: db.$count(processingQueue.attempts) + 1,
+        errorMessage: error instanceof Error ? error.message : 'Unknown error',
         updatedAt: new Date(),
       })
       .where(eq(processingQueue.videoId, videoId));
@@ -102,35 +115,43 @@ export async function processVideoJob(job: ProcessingJob): Promise<void> {
  */
 export async function getNextJob(): Promise<ProcessingJob | null> {
   try {
-    // Get highest priority pending job
-    const [job] = await db
+    // Get highest priority pending job with video details
+    const result = await db
       .select({
-        id: processingQueue.id,
+        queueId: processingQueue.id,
         videoId: processingQueue.videoId,
-        userId: processingQueue.userId,
-        imageUrl: processingQueue.imageUrl,
-        caption: processingQueue.caption,
         priority: processingQueue.priority,
+        userId: videos.userId,
+        imageUrl: videos.originalImageUrl,
+        caption: videos.caption,
       })
       .from(processingQueue)
+      .innerJoin(videos, eq(processingQueue.videoId, videos.id))
       .where(eq(processingQueue.status, 'pending'))
       .orderBy(processingQueue.priority, processingQueue.createdAt)
       .limit(1);
 
-    if (!job) {
+    if (!result || result.length === 0) {
       return null;
     }
 
+    const job = result[0];
+
     // Get user's plan
-    const [user] = await db
+    const userResult = await db
       .select({ plan: users.plan })
       .from(users)
       .where(eq(users.id, job.userId))
       .limit(1);
 
     return {
-      ...job,
-      plan: user?.plan || 'free',
+      id: job.queueId,
+      videoId: job.videoId,
+      userId: job.userId,
+      imageUrl: job.imageUrl,
+      caption: job.caption,
+      priority: job.priority,
+      plan: userResult[0]?.plan || 'free',
     };
   } catch (error) {
     console.error('Error getting next job:', error);
@@ -154,6 +175,7 @@ export async function processQueue(): Promise<void> {
         continue;
       }
 
+      console.log(`📋 Found job: Video ${job.videoId}`);
       await processVideoJob(job);
     } catch (error) {
       console.error('Error in queue processing:', error);
