@@ -5,265 +5,220 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { Database, Bot, Webhook } from 'lucide-react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { 
+  Database, 
+  Users, 
+  Video, 
+  Activity as ActivityIcon,
+  Settings,
+  RefreshCw,
+  CheckCircle,
+  XCircle,
+  Clock
+} from 'lucide-react';
 
 export default function AdminDashboard() {
-  const [webhookInfo, setWebhookInfo] = useState<any>(null);
-  const [webhookUrl, setWebhookUrl] = useState('https://thepiyushlabs.lindy.site/api/webhook/telegram');
+  const [webhookUrl, setWebhookUrl] = useState('https://thepiyushlabs-production.up.railway.app/api/webhook/telegram');
+  const [webhookStatus, setWebhookStatus] = useState<any>(null);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    fetchWebhookInfo();
-  }, []);
-
-  const fetchWebhookInfo = async () => {
-    try {
-      const response = await fetch('/api/admin/webhook');
-      const data = await response.json();
-      setWebhookInfo(data.info);
-    } catch (error) {
-      console.error('Error fetching webhook info:', error);
-    }
-  };
-
-  const setupWebhook = async () => {
+  const setWebhook = async () => {
     setLoading(true);
     try {
       const response = await fetch('/api/admin/webhook', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ webhookUrl }),
+        body: JSON.stringify({ url: webhookUrl })
       });
       const data = await response.json();
-      alert(data.result.ok ? 'Webhook configured successfully!' : 'Failed to configure webhook');
-      fetchWebhookInfo();
+      alert(data.success ? 'Webhook set successfully!' : 'Failed to set webhook');
+      refreshWebhookStatus();
     } catch (error) {
-      alert('Error configuring webhook');
-    } finally {
-      setLoading(false);
+      alert('Error setting webhook');
+    }
+    setLoading(false);
+  };
+
+  const refreshWebhookStatus = async () => {
+    try {
+      const response = await fetch('/api/admin/webhook');
+      const data = await response.json();
+      setWebhookStatus(data);
+    } catch (error) {
+      console.error('Error fetching webhook status:', error);
     }
   };
 
-  const deleteWebhook = async () => {
-    setLoading(true);
-    try {
-      const response = await fetch('/api/admin/webhook', { method: 'DELETE' });
-      const data = await response.json();
-      alert(data.result.ok ? 'Webhook deleted successfully!' : 'Failed to delete webhook');
-      fetchWebhookInfo();
-    } catch (error) {
-      alert('Error deleting webhook');
-    } finally {
-      setLoading(false);
-    }
-  };
+  useEffect(() => {
+    refreshWebhookStatus();
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[#0F1221] text-white p-8">
+    <div className="min-h-screen bg-[#0F1221] p-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold mb-2">Admin Dashboard</h1>
-          <p className="text-gray-400">Manage ThePiyushLabs backend and Telegram bot</p>
+          <h1 className="text-4xl font-bold text-white mb-2">Admin Dashboard</h1>
+          <p className="text-gray-400">Manage your ThePiyushLabs platform</p>
         </div>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <Card className="bg-[#1A1F35] border-gray-800">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-400">Database</CardTitle>
-              <Database className="h-4 w-4 text-[#6C5CE7]" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-white">PostgreSQL</div>
-              <p className="text-xs text-gray-500 mt-1">7 tables created</p>
-            </CardContent>
-          </Card>
+        <Tabs defaultValue="overview" className="space-y-6">
+          <TabsList className="bg-[#1A1D2E]">
+            <TabsTrigger value="overview">Overview</TabsTrigger>
+            <TabsTrigger value="webhook">Webhook</TabsTrigger>
+            <TabsTrigger value="database">Database</TabsTrigger>
+          </TabsList>
 
-          <Card className="bg-[#1A1F35] border-gray-800">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-400">Telegram Bot</CardTitle>
-              <Bot className="h-4 w-4 text-[#00E5FF]" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-white">Active</div>
-              <p className="text-xs text-gray-500 mt-1">@ThePiyushLabsbot</p>
-            </CardContent>
-          </Card>
+          <TabsContent value="overview" className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <Card className="bg-[#1A1D2E] border-gray-800">
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                  <CardTitle className="text-sm font-medium text-gray-400">Total Users</CardTitle>
+                  <Users className="h-4 w-4 text-[#6C5CE7]" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold text-white">0</div>
+                  <p className="text-xs text-gray-500 mt-1">No users yet</p>
+                </CardContent>
+              </Card>
 
-          <Card className="bg-[#1A1F35] border-gray-800">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-400">API Endpoints</CardTitle>
-              <Activity className="h-4 w-4 text-[#6C5CE7]" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-white">8</div>
-              <p className="text-xs text-gray-500 mt-1">REST API ready</p>
-            </CardContent>
-          </Card>
+              <Card className="bg-[#1A1D2E] border-gray-800">
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                  <CardTitle className="text-sm font-medium text-gray-400">Videos Generated</CardTitle>
+                  <Video className="h-4 w-4 text-[#00E5FF]" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold text-white">0</div>
+                  <p className="text-xs text-gray-500 mt-1">No videos yet</p>
+                </CardContent>
+              </Card>
 
-          <Card className="bg-[#1A1F35] border-gray-800">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-gray-400">Webhook Status</CardTitle>
-              <Webhook className="h-4 w-4 text-[#00E5FF]" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-white">
-                {webhookInfo?.result?.url ? 'Configured' : 'Not Set'}
-              </div>
-              <p className="text-xs text-gray-500 mt-1">
-                {webhookInfo?.result?.pending_update_count || 0} pending
-              </p>
-            </CardContent>
-          </Card>
-        </div>
+              <Card className="bg-[#1A1D2E] border-gray-800">
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                  <CardTitle className="text-sm font-medium text-gray-400">Queue Status</CardTitle>
+                  <Clock className="h-4 w-4 text-yellow-500" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold text-white">0</div>
+                  <p className="text-xs text-gray-500 mt-1">Items in queue</p>
+                </CardContent>
+              </Card>
 
-        {/* Webhook Configuration */}
-        <Card className="bg-[#1A1F35] border-gray-800 mb-8">
-          <CardHeader>
-            <CardTitle className="text-white flex items-center gap-2">
-              <Webhook className="h-5 w-5 text-[#6C5CE7]" />
-              Webhook Configuration
-            </CardTitle>
-            <CardDescription className="text-gray-400">
-              Configure Telegram bot webhook for production
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div>
-              <label className="text-sm text-gray-400 mb-2 block">Webhook URL</label>
-              <Input
-                value={webhookUrl}
-                onChange={(e) => setWebhookUrl(e.target.value)}
-                className="bg-[#0F1221] border-gray-700 text-white"
-                placeholder="https://your-domain.com/api/webhook/telegram"
-              />
+              <Card className="bg-[#1A1D2E] border-gray-800">
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                  <CardTitle className="text-sm font-medium text-gray-400">System Status</CardTitle>
+                  <ActivityIcon className="h-4 w-4 text-green-500" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold text-white">
+                    <Badge className="bg-green-500/10 text-green-500 border-green-500/20">
+                      Operational
+                    </Badge>
+                  </div>
+                  <p className="text-xs text-gray-500 mt-1">All systems running</p>
+                </CardContent>
+              </Card>
             </div>
+          </TabsContent>
 
-            {webhookInfo?.result && (
-              <div className="bg-[#0F1221] p-4 rounded-lg space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-400">Current URL:</span>
-                  <span className="text-sm text-white">
-                    {webhookInfo.result.url || 'Not configured'}
-                  </span>
+          <TabsContent value="webhook" className="space-y-6">
+            <Card className="bg-[#1A1D2E] border-gray-800">
+              <CardHeader>
+                <CardTitle className="text-white">Telegram Webhook Configuration</CardTitle>
+                <CardDescription>Configure your Telegram bot webhook URL</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-2">
+                  <label className="text-sm text-gray-400">Webhook URL</label>
+                  <Input
+                    value={webhookUrl}
+                    onChange={(e) => setWebhookUrl(e.target.value)}
+                    className="bg-[#0F1221] border-gray-700 text-white"
+                    placeholder="https://your-domain.com/api/webhook/telegram"
+                  />
                 </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-400">Pending Updates:</span>
-                  <Badge variant="secondary">{webhookInfo.result.pending_update_count}</Badge>
+                <div className="flex gap-2">
+                  <Button 
+                    onClick={setWebhook} 
+                    disabled={loading}
+                    className="bg-[#6C5CE7] hover:bg-[#5B4BC6]"
+                  >
+                    {loading ? 'Setting...' : 'Set Webhook'}
+                  </Button>
+                  <Button 
+                    onClick={refreshWebhookStatus}
+                    variant="outline"
+                    className="border-gray-700"
+                  >
+                    <RefreshCw className="h-4 w-4 mr-2" />
+                    Refresh
+                  </Button>
                 </div>
-                {webhookInfo.result.last_error_message && (
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-gray-400">Last Error:</span>
-                    <span className="text-sm text-red-400">
-                      {webhookInfo.result.last_error_message}
-                    </span>
+
+                {webhookStatus && (
+                  <div className="mt-4 p-4 bg-[#0F1221] rounded-lg border border-gray-800">
+                    <h3 className="text-sm font-medium text-white mb-2">Current Status</h3>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex items-center gap-2">
+                        {webhookStatus.ok ? (
+                          <CheckCircle className="h-4 w-4 text-green-500" />
+                        ) : (
+                          <XCircle className="h-4 w-4 text-red-500" />
+                        )}
+                        <span className="text-gray-400">
+                          Status: <span className="text-white">{webhookStatus.ok ? 'Active' : 'Inactive'}</span>
+                        </span>
+                      </div>
+                      {webhookStatus.result?.url && (
+                        <div className="text-gray-400">
+                          URL: <span className="text-white break-all">{webhookStatus.result.url}</span>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 )}
-              </div>
-            )}
+              </CardContent>
+            </Card>
+          </TabsContent>
 
-            <div className="flex gap-4">
-              <Button
-                onClick={setupWebhook}
-                disabled={loading}
-                className="bg-[#6C5CE7] hover:bg-[#5B4BC6] text-white"
-              >
-                {loading ? 'Setting up...' : 'Set Webhook'}
-              </Button>
-              <Button
-                onClick={deleteWebhook}
-                disabled={loading}
-                variant="outline"
-                className="border-gray-700 text-white hover:bg-[#1A1F35]"
-              >
-                Delete Webhook
-              </Button>
-              <Button
-                onClick={fetchWebhookInfo}
-                variant="outline"
-                className="border-gray-700 text-white hover:bg-[#1A1F35]"
-              >
-                Refresh
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* API Endpoints */}
-        <Card className="bg-[#1A1F35] border-gray-800 mb-8">
-          <CardHeader>
-            <CardTitle className="text-white">API Endpoints</CardTitle>
-            <CardDescription className="text-gray-400">
-              Available REST API endpoints
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-3">
-              <EndpointItem method="POST" path="/api/auth/telegram" description="Authenticate user" />
-              <EndpointItem method="GET" path="/api/users/me" description="Get user profile" />
-              <EndpointItem method="POST" path="/api/videos/create" description="Create video" />
-              <EndpointItem method="GET" path="/api/videos/status" description="Get video status" />
-              <EndpointItem method="GET" path="/api/videos/history" description="Get video history" />
-              <EndpointItem method="POST" path="/api/webhook/telegram" description="Telegram webhook" />
-              <EndpointItem method="POST" path="/api/admin/webhook" description="Set webhook" />
-              <EndpointItem method="GET" path="/api/admin/webhook" description="Get webhook info" />
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Database Schema */}
-        <Card className="bg-[#1A1F35] border-gray-800">
-          <CardHeader>
-            <CardTitle className="text-white flex items-center gap-2">
-              <Database className="h-5 w-5 text-[#6C5CE7]" />
-              Database Schema
-            </CardTitle>
-            <CardDescription className="text-gray-400">
-              PostgreSQL tables and structure
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <TableItem name="users" description="User accounts and subscriptions" />
-              <TableItem name="videos" description="Video generation records" />
-              <TableItem name="processing_queue" description="Video processing queue" />
-              <TableItem name="usage_analytics" description="User activity tracking" />
-              <TableItem name="api_keys" description="Enterprise API keys" />
-              <TableItem name="subscriptions" description="Subscription management" />
-              <TableItem name="contact_messages" description="Contact form submissions" />
-            </div>
-          </CardContent>
-        </Card>
+          <TabsContent value="database" className="space-y-6">
+            <Card className="bg-[#1A1D2E] border-gray-800">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center gap-2">
+                  <Database className="h-5 w-5" />
+                  Database Information
+                </CardTitle>
+                <CardDescription>PostgreSQL database status and tables</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between p-3 bg-[#0F1221] rounded-lg border border-gray-800">
+                    <span className="text-gray-400">Database Type</span>
+                    <Badge className="bg-blue-500/10 text-blue-500 border-blue-500/20">
+                      PostgreSQL
+                    </Badge>
+                  </div>
+                  <div className="flex items-center justify-between p-3 bg-[#0F1221] rounded-lg border border-gray-800">
+                    <span className="text-gray-400">Tables Created</span>
+                    <span className="text-white font-medium">7 tables</span>
+                  </div>
+                  <div className="mt-4">
+                    <h4 className="text-sm font-medium text-white mb-2">Database Tables:</h4>
+                    <div className="grid grid-cols-2 gap-2">
+                      {['users', 'videos', 'processing_queue', 'usage_analytics', 'api_keys', 'subscriptions', 'contact_messages'].map((table) => (
+                        <div key={table} className="flex items-center gap-2 p-2 bg-[#0F1221] rounded border border-gray-800">
+                          <CheckCircle className="h-4 w-4 text-green-500" />
+                          <span className="text-sm text-gray-300">{table}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
       </div>
-    </div>
-  );
-}
-
-function EndpointItem({ method, path, description }: { method: string; path: string; description: string }) {
-  const methodColors: Record<string, string> = {
-    GET: 'bg-green-500/20 text-green-400',
-    POST: 'bg-blue-500/20 text-blue-400',
-    PUT: 'bg-yellow-500/20 text-yellow-400',
-    DELETE: 'bg-red-500/20 text-red-400',
-  };
-
-  return (
-    <div className="flex items-center gap-4 p-3 bg-[#0F1221] rounded-lg">
-      <Badge className={`${methodColors[method]} font-mono text-xs`}>{method}</Badge>
-      <code className="text-sm text-[#00E5FF] flex-1">{path}</code>
-      <span className="text-sm text-gray-400">{description}</span>
-    </div>
-  );
-}
-
-function TableItem({ name, description }: { name: string; description: string }) {
-  return (
-    <div className="p-4 bg-[#0F1221] rounded-lg">
-      <div className="flex items-center gap-2 mb-1">
-        <Database className="h-4 w-4 text-[#6C5CE7]" />
-        <code className="text-sm font-mono text-white">{name}</code>
-      </div>
-      <p className="text-xs text-gray-400">{description}</p>
     </div>
   );
 }
