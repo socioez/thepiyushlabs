@@ -171,3 +171,8 @@ export async function startWorker(): Promise<void> {
   
   await processQueue();
 }
+
+// Start the worker when this file is run directly
+if (require.main === module) {
+  startWorker().catch(console.error);
+}
