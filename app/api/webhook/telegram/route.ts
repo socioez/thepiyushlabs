@@ -207,8 +207,8 @@ async function handleCallbackQuery(callbackQueryId: string, data: string, chatId
         videoId,
         status: 'pending',
         priority: 0,
-        retryCount: 0,
-        maxRetries: 3,
+        attempts: 0,
+        maxAttempts: 3,
         createdAt: new Date(),
         updatedAt: new Date(),
       });
