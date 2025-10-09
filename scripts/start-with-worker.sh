@@ -2,7 +2,7 @@
 
 # Start the video processing worker in the background (show logs)
 echo "🎬 Starting video processing worker..."
-npm run worker &
+node_modules/.bin/tsx lib/workers/video-processor.ts &
 
 # Wait a moment for worker to start
 sleep 2
