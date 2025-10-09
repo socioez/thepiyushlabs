@@ -29,9 +29,25 @@ export async function generateVideo(
   const GOOGLE_API_KEY = process.env.GOOGLE_API_KEY || '';
 
   try {
-    // Note: This is a placeholder for Veo-3 API integration
-    // The actual API endpoint and request format will depend on Google's Veo-3 documentation
+    console.log('🎬 Generating video with caption:', caption);
+    console.log('📸 Image URL:', imageUrl);
+    console.log('🎥 Quality:', quality);
     
+    // TODO: Integrate with Google Veo-3 API when available
+    // For now, return mock result to test the complete workflow
+    console.log('⚠️  Using MOCK video generation (Veo-3 API not yet integrated)');
+    
+    // Simulate API delay
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    
+    return {
+      videoUrl: `https://example.com/videos/mock-${Date.now()}.mp4`,
+      thumbnailUrl: imageUrl,
+      duration: duration,
+      status: 'completed',
+    };
+    
+    /* Uncomment when Veo-3 API is available:
     const response = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/veo-3:generateVideo?key=${GOOGLE_API_KEY}`,
       {
@@ -62,20 +78,9 @@ export async function generateVideo(
       duration: data.duration || duration,
       status: 'completed',
     };
+    */
   } catch (error) {
-    console.error('Error generating video with Veo-3:', error);
-    
-    // For development/testing: return a mock result
-    if (process.env.NODE_ENV === 'development') {
-      console.log('🎬 MOCK: Video generation simulated for development');
-      return {
-        videoUrl: `https://example.com/videos/mock-${Date.now()}.mp4`,
-        thumbnailUrl: imageUrl,
-        duration: duration,
-        status: 'completed',
-      };
-    }
-    
+    console.error('Error generating video:', error);
     throw new Error('Failed to generate video');
   }
 }
@@ -122,7 +127,6 @@ export async function checkVideoStatus(jobId: string): Promise<VideoGenerationRe
  */
 export async function testVideoGenerationAPI(): Promise<boolean> {
   try {
-    // Simple test to verify API key is valid
     const GOOGLE_API_KEY = process.env.GOOGLE_API_KEY || '';
     
     if (!GOOGLE_API_KEY) {
@@ -130,12 +134,7 @@ export async function testVideoGenerationAPI(): Promise<boolean> {
       return false;
     }
 
-    // In development, just check if the key exists
-    if (process.env.NODE_ENV === 'development') {
-      console.log('✅ Video generation API configured (development mode)');
-      return true;
-    }
-
+    console.log('✅ Video generation API configured');
     return true;
   } catch (error) {
     console.error('Video generation API test failed:', error);
