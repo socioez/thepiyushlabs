@@ -13,7 +13,8 @@
     "setup-webhook": "bun run scripts/setup-webhook.ts",
     "test-bot": "bun run scripts/test-bot.ts",
     "test-ai": "tsx scripts/test-ai.ts",
-    "worker": "tsx lib/workers/video-processor.ts"
+    "worker": "tsx lib/workers/video-processor.ts",
+    "db:migrate": "bun run scripts/migrate-railway.ts"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
