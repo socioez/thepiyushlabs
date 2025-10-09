@@ -1,11 +1,11 @@
 [phases.setup]
-nixPkgs = ['nodejs', 'bun']
+nixPkgs = ["nodejs", "npm"]
 
 [phases.install]
-cmds = ['bun install']
+cmds = ["npm install"]
 
 [phases.build]
-cmds = ['bun run build']
+cmds = ["npm run build"]
 
 [start]
-cmd = 'bun run start'
+cmd = "bash scripts/start-with-worker.sh"
