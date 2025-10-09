@@ -8,10 +8,13 @@ import { processingQueue, videos, users } from '@/lib/db/schema';
 import { eq, and } from 'drizzle-orm';
 import { generateVideo, getQualitySettings } from '@/lib/ai';
 
+const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
+
 interface ProcessingJob {
   id: string;
   videoId: string;
   userId: string;
+  telegramId: string;
   imageUrl: string;
   caption: string;
   priority: number;
@@ -19,13 +22,37 @@ interface ProcessingJob {
 }
 
 /**
+ * Send video to user via Telegram
+ */
+async function sendVideoToTelegram(telegramId: string, videoUrl: string, caption: string): Promise<void> {
+  try {
+    const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+    
+    await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: telegramId,
+        text: `🎉 *Your video is ready!*\n\n${caption}\n\n🎬 Video URL: ${videoUrl}\n\n_Note: This is a mock video for testing. Real video generation with Google Veo-3 will be integrated soon!_`,
+        parse_mode: 'Markdown',
+      }),
+    });
+
+    console.log(`✅ Video sent to Telegram user ${telegramId}`);
+  } catch (error) {
+    console.error(`❌ Error sending video to Telegram:`, error);
+    throw error;
+  }
+}
+
+/**
  * Process a single video from the queue
  */
 export async function processVideoJob(job: ProcessingJob): Promise<void> {
-  const { videoId, userId, imageUrl, caption, plan } = job;
+  const { videoId, userId, telegramId, imageUrl, caption, plan } = job;
 
   try {
-    console.log(`🎬 Processing video ${videoId} for user ${userId}`);
+    console.log(`🎬 Processing video ${videoId} for user ${userId} (Telegram: ${telegramId})`);
 
     // Update video status to processing
     await db
@@ -82,7 +109,20 @@ export async function processVideoJob(job: ProcessingJob): Promise<void> {
       })
       .where(eq(processingQueue.videoId, videoId));
 
-    console.log(`🎉 Video ${videoId} processing completed!`);
+    // Send video to user via Telegram
+    console.log(`📤 Sending video to Telegram user ${telegramId}...`);
+    await sendVideoToTelegram(telegramId, result.videoUrl, caption);
+
+    // Update user's videos used count
+    await db
+      .update(users)
+      .set({
+        videosUsed: db.$count(users.videosUsed) + 1,
+        updatedAt: new Date(),
+      })
+      .where(eq(users.id, userId));
+
+    console.log(`🎉 Video ${videoId} processing completed and sent to user!`);
   } catch (error) {
     console.error(`❌ Error processing video ${videoId}:`, error);
 
@@ -124,9 +164,11 @@ export async function getNextJob(): Promise<ProcessingJob | null> {
         userId: videos.userId,
         imageUrl: videos.originalImageUrl,
         caption: videos.caption,
+        telegramId: users.telegramId,
       })
       .from(processingQueue)
       .innerJoin(videos, eq(processingQueue.videoId, videos.id))
+      .innerJoin(users, eq(videos.userId, users.id))
       .where(eq(processingQueue.status, 'pending'))
       .orderBy(processingQueue.priority, processingQueue.createdAt)
       .limit(1);
@@ -148,6 +190,7 @@ export async function getNextJob(): Promise<ProcessingJob | null> {
       id: job.queueId,
       videoId: job.videoId,
       userId: job.userId,
+      telegramId: job.telegramId,
       imageUrl: job.imageUrl,
       caption: job.caption,
       priority: job.priority,
