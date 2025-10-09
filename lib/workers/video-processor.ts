@@ -5,7 +5,7 @@
 
 import { db } from '@/lib/db';
 import { processingQueue, videos, users } from '@/lib/db/schema';
-import { eq, and } from 'drizzle-orm';
+import { eq, and, sql } from 'drizzle-orm';
 import { generateVideo, getQualitySettings } from '@/lib/ai';
 
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
@@ -33,7 +33,7 @@ async function sendVideoToTelegram(telegramId: string, videoUrl: string, caption
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         chat_id: telegramId,
-        text: `🎉 *Your video is ready!*\n\n${caption}\n\n🎬 Video URL: ${videoUrl}\n\n_Note: This is a mock video for testing. Real video generation with Google Veo-3 will be integrated soon!_`,
+        text: `🎉 *Your video is ready!*\n\n${caption}\n\n🎬 Video URL: ${videoUrl}\n\n_Note: This is a mock video for testing. Real video generation with Google Veo-2 will be integrated soon!_`,
         parse_mode: 'Markdown',
       }),
     });
@@ -113,11 +113,11 @@ export async function processVideoJob(job: ProcessingJob): Promise<void> {
     console.log(`📤 Sending video to Telegram user ${telegramId}...`);
     await sendVideoToTelegram(telegramId, result.videoUrl, caption);
 
-    // Update user's videos used count
+    // Update user's videos used count - FIX: Use SQL increment
     await db
       .update(users)
       .set({
-        videosUsed: db.$count(users.videosUsed) + 1,
+        videosUsed: sql`${users.videosUsed} + 1`,
         updatedAt: new Date(),
       })
       .where(eq(users.id, userId));
@@ -135,12 +135,12 @@ export async function processVideoJob(job: ProcessingJob): Promise<void> {
       })
       .where(eq(videos.id, videoId));
 
-    // Update queue with error
+    // Update queue with error - FIX: Use SQL increment
     await db
       .update(processingQueue)
       .set({
         status: 'failed',
-        attempts: db.$count(processingQueue.attempts) + 1,
+        attempts: sql`${processingQueue.attempts} + 1`,
         errorMessage: error instanceof Error ? error.message : 'Unknown error',
         updatedAt: new Date(),
       })
