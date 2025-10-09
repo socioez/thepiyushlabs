@@ -1,5 +1,10 @@
 import OpenAI from 'openai';
 
+// Validate API key exists
+if (!process.env.OPENAI_API_KEY) {
+  console.error('OPENAI_API_KEY environment variable is not set');
+}
+
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY || '',
 });
@@ -11,6 +16,10 @@ const openai = new OpenAI({
  */
 export async function generateCaptionWithGPT4o(imageUrl: string): Promise<string> {
   try {
+    if (!process.env.OPENAI_API_KEY) {
+      throw new Error('OpenAI API key is required');
+    }
+
     const response = await openai.chat.completions.create({
       model: 'gpt-4o',
       messages: [
