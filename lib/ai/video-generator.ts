@@ -39,7 +39,7 @@ export async function generateVideo(
     }
 
     // Google Veo-2 API endpoint
-    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/veo-002:generateContent?key=${GOOGLE_AI_API_KEY}`;
+    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/veo-2.0-generate-exp:generateContent?key=${GOOGLE_AI_API_KEY}`;
     
     console.log('🚀 Calling Google Veo-2 API...');
     
