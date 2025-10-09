@@ -6,4 +6,4 @@ npm run worker > worker.log 2>&1 &
 
 # Start the Next.js server
 echo "🚀 Starting Next.js server..."
-npm start
+npx next start
