@@ -42,6 +42,9 @@ interface TelegramUpdate {
   };
 }
 
+// Store user states for edit mode
+const userStates = new Map<number, { action: string; videoId: number }>();
+
 async function sendTelegramMessage(chatId: number, text: string, options?: any) {
   const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
   
@@ -191,6 +194,48 @@ async function handlePhoto(
   }
 }
 
+async function handleTextMessage(chatId: number, userId: number, text: string) {
+  // Check if user is in edit mode
+  const userState = userStates.get(userId);
+  
+  if (userState && userState.action === 'editing_caption') {
+    const videoId = userState.videoId;
+    
+    // Update the video caption
+    await db
+      .update(videos)
+      .set({ caption: text, updatedAt: new Date() })
+      .where(eq(videos.id, videoId));
+    
+    // Clear user state
+    userStates.delete(userId);
+    
+    // Send confirmation with approve button
+    await sendTelegramMessage(
+      chatId,
+      `✅ *Caption updated!*\n\n${text}\n\n` +
+      `Ready to create your video?`,
+      {
+        reply_markup: {
+          inline_keyboard: [
+            [
+              { text: '✅ Approve & Create Video', callback_data: `approve_${videoId}` },
+              { text: '✏️ Edit Again', callback_data: `edit_${videoId}` },
+            ],
+          ],
+        },
+      }
+    );
+  } else {
+    // Not in edit mode, send help message
+    await sendTelegramMessage(
+      chatId,
+      '📷 Send me a product photo to create a stunning video!\n\n' +
+      'Or use /start to see your account info.'
+    );
+  }
+}
+
 async function handleCallbackQuery(callbackQueryId: string, data: string, chatId: number, userId: number) {
   try {
     const [action, videoIdStr] = data.split('_');
@@ -219,11 +264,47 @@ async function handleCallbackQuery(callbackQueryId: string, data: string, chatId
         'Processing usually takes 2-5 minutes. I\'ll send you the video when it\'s ready! 🎬'
       );
 
+      // Clear user state if exists
+      userStates.delete(userId);
+
       // Answer callback query
       await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/answerCallbackQuery`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ callback_query_id: callbackQueryId }),
+      });
+    } else if (action === 'edit') {
+      // Get current caption
+      const [video] = await db
+        .select()
+        .from(videos)
+        .where(eq(videos.id, videoId))
+        .limit(1);
+
+      if (!video) {
+        await sendTelegramMessage(chatId, '❌ Video not found. Please try again.');
+        return;
+      }
+
+      // Set user state to editing mode
+      userStates.set(userId, { action: 'editing_caption', videoId });
+
+      // Ask user to send new caption
+      await sendTelegramMessage(
+        chatId,
+        `✏️ *Edit Caption*\n\n` +
+        `Current caption:\n${video.caption}\n\n` +
+        `Please send me your new caption as a text message.`
+      );
+
+      // Answer callback query
+      await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/answerCallbackQuery`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+          callback_query_id: callbackQueryId,
+          text: 'Send me your new caption!'
+        }),
       });
     }
   } catch (error) {
@@ -253,6 +334,12 @@ export async function POST(request: NextRequest) {
       if (message.photo && message.photo.length > 0) {
         const largestPhoto = message.photo[message.photo.length - 1];
         await handlePhoto(chatId, userId, largestPhoto.file_id, message.message_id);
+        return NextResponse.json({ ok: true });
+      }
+
+      // Handle text messages (for caption editing)
+      if (message.text) {
+        await handleTextMessage(chatId, userId, message.text);
         return NextResponse.json({ ok: true });
       }
     }
