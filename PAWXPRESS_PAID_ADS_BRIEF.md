@@ -93,201 +93,230 @@ Lengths to deliver per script: a **15s cut** (hook + demo + CTA) and a **25–30
 
 ---
 
-## 4. Bug Buddy — 10 Ad Scripts
+## 4. Bug Buddy — 10 Ad Scripts (Story-Driven)
 
-> Voice across all 10: warm, smug-in-a-good-way, "I-found-the-thing-you-need". Never desperate.
-
----
-
-### Script B1 — "I tried 7 cat toys before this one."
-**Format:** UGC talking head + B-roll · **Length:** 25s · **Filmed by:** Creator
-- **Hook (0–3s):** *On camera, holding pile of dead toys.* "I tried seven cat toys before this one. Seven."
-- **Setup (3–7s):** "My cat sniffed them, walked away, judged me."
-- **Demo (7–18s):** Drop Bug Buddy on floor → cat pounces within 2 seconds → cut 3 reactions of cat chasing, mid-air leap, ambush from sofa.
-- **Proof (18–22s):** On-screen: *"4.7★ · 1,000+ pet parents · Pack of 3 — 31% off"*
-- **CTA (22–25s):** "Bug Buddy. On pawxpress.in. Use **FIRSTBUY** for 10% off."
-- **On-screen text:** "Toy #8 finally worked 🐾"
+> **Story rule for every script:** Open on a real moment with a real cat (named, specific). Establish the stake — what's wrong, what the owner has tried, what they've given up on. Then the turn. Then a payoff demo that *pays off the specific stake* (not a generic chase). Close with proof + CTA.
+> Voice: warm, slightly self-deprecating, never desperate. The product is the catalyst, not the hero — the cat is.
 
 ---
 
-### Script B2 — "POV: your cat hasn't moved in 6 hours."
-**Format:** POV Reel · **Length:** 20s · **Filmed by:** Owner
-- **Hook (0–3s):** *Static shot of cat loafing.* Text overlay: *"POV: your cat hasn't moved in 6 hours."*
-- **Setup (3–6s):** *Owner enters frame holding Bug Buddy.* "Watch this."
-- **Demo (6–16s):** Place Bug Buddy → tap → it zips across floor → cat snaps awake → full chase sequence in slo-mo.
-- **CTA (16–20s):** "Bug Buddy. ₹449. pawxpress.in." + on-screen *"Code FIRSTBUY = 10% off"*
+### Script B1 — "Mochi"
+**Format:** UGC mini-narrative · **Length:** 35s (15s cut available) · **Filmed by:** Creator
+- **Open (0–3s):** *Tight close-up. Cat asleep on a sunny windowsill. No text yet.* Voiceover: "This is Mochi. She slept nineteen hours a day for two years."
+- **Stake (3–10s):** *Cuts: cat ignoring a feather wand · cat staring at the wall · owner home from a 12-hour hospital shift, slumping onto the sofa.* "I'm a doctor. By the time I got home, she'd given up on me."
+- **Turn (10–15s):** *Owner kneeling on floor, holding Bug Buddy.* "Then I read something that gutted me. Cats don't get depressed from being alone — they get depressed from not getting to *hunt*."
+- **Payoff demo (15–27s):** Drop Bug Buddy → it darts → Mochi's ears flick → she crouches → *full mid-air pounce.* Owner laughing off-camera, half-crying: "I haven't seen her do that in… years."
+- **Proof + CTA (27–35s):** *"Bug Buddy plays with your cat — even when you can't. ₹449 single · ₹1,099 pack of 3 (31% off). pawxpress.in. Code **FIRSTBUY** for 10% off."*
+- **On-screen text:** "Mochi, age 4. Awake again. 🐾"
 
 ---
 
-### Script B3 — "Indoor cats aren't lazy. They're bored."
-**Format:** Founder talking head · **Length:** 30s · **Filmed by:** Founder
-- **Hook (0–3s):** *Founder, daylight, holding Bug Buddy.* "Your indoor cat isn't lazy. She's bored."
-- **Setup (3–10s):** "Cats are wired to hunt 8–10 times a day. In an apartment, they get zero. That's why they zoomie at 3am."
-- **Demo (10–22s):** Cut to Bug Buddy on floor + cat doing full hunt cycle (stalk → pounce → flop).
-- **Proof (22–26s):** *"Behavioural-science backed · 4.7★ · 1,000+ pet parents"*
-- **CTA (26–30s):** "Bug Buddy. Only on pawxpress.in. Use **FIRSTBUY** for 10% off."
+### Script B2 — "3:14 AM"
+**Format:** POV / first-person · **Length:** 30s · **Filmed by:** Owner
+- **Open (0–3s):** *Black screen. Phone clock face: 3:14 AM. Sound of a cat meowing aggressively next to the mic.* Whisper: "Every night. For four months."
+- **Stake (3–10s):** *Lamp turns on. Cat sitting on owner's chest, fully alert.* "I tried earplugs. I tried tiring her out. I tried locking her out — she scratched the door for an hour."
+- **Turn (10–15s):** *Daylight. Owner googles, scrolls past 9 forums.* "Then a vet on Reddit told me: cats peak at dusk. If you don't give them a hunt before bed, they'll *make* one. With your face."
+- **Payoff demo (15–25s):** *Evening shot, ~9pm.* Bug Buddy on floor, cat does full 7-minute hunt → cuts to cat passed out by 10pm → owner sliding into bed with a grin.
+- **Proof + CTA (25–30s):** *"Slept through the night for the first time in months. Bug Buddy → pawxpress.in. Code **FIRSTBUY** for 10% off."*
+- **On-screen text:** "Night 1 of sleeping again 🐾"
 
 ---
 
-### Script B4 — "If your cat ignores every toy, watch this."
-**Format:** Demo Reel · **Length:** 18s · **Filmed by:** Creator
-- **Hook (0–3s):** *Camera close-up on cat looking unimpressed at a feather toy.* "If your cat ignores every toy you buy…"
-- **Setup (3–6s):** "…it's not the cat. It's the toy."
-- **Demo (6–14s):** Swap to Bug Buddy → instant chase → text overlay: *"It moves on its own. That's the trick."*
-- **CTA (14–18s):** "Bug Buddy → pawxpress.in. Pack of 3 is 31% off."
+### Script B3 — "Why I built this." (Founder origin)
+**Format:** Founder narrative · **Length:** 40s · **Filmed by:** Founder
+- **Open (0–3s):** *Founder sitting on the floor of his apartment, low light, his cat in lap.* "I built this toy because of one bad night."
+- **Stake (3–14s):** *Slow cut: founder watching his cat sit at a window, staring at nothing for 40 minutes.* "I'd just moved to Bombay. Tiny flat, no balcony. My cat used to be a rooftop cat. Now she just… stared. I felt like I'd ruined her."
+- **Turn (14–22s):** *Sketches on a notebook. Prototypes on a desk — three early versions of Bug Buddy.* "I wanted a toy that didn't need *me* to work. Something that triggers when she touches it. So she could hunt — even when I'm at the warehouse till 9."
+- **Payoff demo (22–32s):** Same cat in same flat, now mid-pounce, mid-air. *Founder watches from the kitchen, smiling.*
+- **Proof + CTA (32–40s):** *"Pawxpress Bug Buddy. Designed in India, for indoor cats. ₹449 single, ₹1,099 pack of 3. pawxpress.in. **FIRSTBUY** for 10% off."*
 
 ---
 
-### Script B5 — "The ₹449 toy that replaced ₹3,000 of stuff in my house."
-**Format:** UGC list-style Reel · **Length:** 25s · **Filmed by:** Creator
-- **Hook (0–3s):** "This ₹449 toy replaced ₹3,000 of stuff in my house."
-- **Setup (3–8s):** Quick montage — "Laser pointer ❌ Feathers ❌ Crinkle ball ❌ Expensive automatic toy ❌"
-- **Demo (8–18s):** Bug Buddy in action — cat full-send chase → collapses panting in cute pile.
-- **Proof (18–22s):** *"31% off Pack of 3 · ₹1,099 only on pawxpress.in"*
-- **CTA (22–25s):** "Code **FIRSTBUY**. 10% off. You're welcome."
+### Script B4 — "I gave up on her."
+**Format:** Confessional UGC · **Length:** 30s · **Filmed by:** Creator
+- **Open (0–3s):** *Creator on bed, no makeup, soft daylight. Cat in background ignoring a toy mouse.* "I'm gonna say something I'm not proud of. I gave up on her."
+- **Stake (3–12s):** *Cuts: pile of unopened toys, half-eaten treats, owner scrolling on phone while cat sits 3 feet away.* "I bought every toy. Laser pointer. Feathers. Some ₹2,000 robot thing from Amazon. She'd play for 30 seconds and walk off. So I stopped trying."
+- **Turn (12–17s):** "A friend sent me this. ₹449. I almost didn't open it."
+- **Payoff demo (17–26s):** Drop → cat freezes → cat *flies*. Three jumps, one slide into a wall, owner shrieking with laughter: "Oh my GOD."
+- **Proof + CTA (26–30s):** *"Bug Buddy → pawxpress.in. Code **FIRSTBUY** for 10% off."*
+- **On-screen text:** "I owe her an apology 🐾"
 
 ---
 
-### Script B6 — "My vet told me to do this 15 mins a day."
-**Format:** Authority talking head · **Length:** 25s · **Filmed by:** Creator
-- **Hook (0–3s):** "My vet told me to play hunt with my cat for 15 minutes a day."
-- **Setup (3–10s):** "I tried. I lasted 4 minutes. My cat lasted 30 seconds."
-- **Demo (10–20s):** *Place Bug Buddy on floor.* "Now this thing does it for me." → cat plays solo while owner sips chai.
-- **CTA (20–25s):** "Bug Buddy. pawxpress.in. **FIRSTBUY** for 10% off."
+### Script B5 — "The toy graveyard."
+**Format:** UGC tour · **Length:** 30s · **Filmed by:** Creator
+- **Open (0–3s):** *Camera follows owner walking through home.* "Welcome to the toy graveyard."
+- **Stake (3–14s):** *Tour shots, each toy gets ~2s and a tiny eulogy:* — "₹400 plush mouse. Lost interest in 4 minutes." — "₹800 motorised ball. Got stuck under the sofa on day 2." — "₹2,400 automatic laser. She was scared of it." — "Crinkle tunnel. She slept *next* to it. Never *in* it."
+- **Turn (14–18s):** *Final shelf. Single product on it.* "Then this."
+- **Payoff demo (18–27s):** Bug Buddy active. Cat doing 4 different attack angles in 9 seconds. Owner whispering: "Six months. Still obsessed."
+- **Proof + CTA (27–30s):** *"₹449. The only one she didn't bury. pawxpress.in. **FIRSTBUY** for 10% off."*
 
 ---
 
-### Script B7 — "I left this on the floor for 3 minutes…"
-**Format:** Time-lapse Reel · **Length:** 20s · **Filmed by:** Owner
-- **Hook (0–3s):** *Top-down shot.* "I left this on the floor for 3 minutes…"
-- **Demo (3–15s):** Sped-up time-lapse → cat circling, sniffing, then full attack mode → toy keeps darting.
-- **Proof (15–18s):** *"Motion sensors. No remote. Cat does the work."*
-- **CTA (18–20s):** "Bug Buddy → pawxpress.in"
+### Script B6 — "Pre-diabetic." (The vet visit)
+**Format:** Authority + transformation · **Length:** 35s · **Filmed by:** Creator
+- **Open (0–3s):** *Vet clinic. Cat on the table. Vet is talking. Audio is muffled — we hear "pre-diabetic" cut through.* On-screen text: *"Pre-diabetic, age 5."*
+- **Stake (3–12s):** *Owner in the car, looking ahead, cat carrier on lap.* "She's five years old. Five. I cried in the parking lot. The vet said: she needs to move. Twenty minutes a day. Or insulin."
+- **Turn (12–18s):** *At home. Owner on phone — Pawxpress page, then unboxing Bug Buddy.* "I can't play hunt with her for 20 minutes after a 10-hour shift. So I bought her a hunt that didn't need me."
+- **Payoff demo (18–28s):** 6 weeks later. Cat is leaner, alert, mid-pounce on Bug Buddy. Owner voiceover: "Last check-up: blood sugar normal."
+- **Proof + CTA (28–35s):** *"Bug Buddy. Behavioural-science backed. 4.7★. ₹449 on pawxpress.in. **FIRSTBUY** = 10% off."*
+- **On-screen text:** "Not a medical claim. Just our story. 🐾"
 
 ---
 
-### Script B8 — "Why my cat thinks this is a real bug."
-**Format:** Curiosity Reel · **Length:** 22s · **Filmed by:** Creator
-- **Hook (0–3s):** *Extreme close-up of Bug Buddy moving.* "Why my cat thinks this is a real bug."
-- **Setup (3–10s):** Quick voiceover: "Motion sensors trigger when she touches it. So it darts away — exactly like prey."
-- **Demo (10–18s):** Cat stalks low → pounce → toy escapes → cat freezes → toy darts again.
-- **CTA (18–22s):** "Bug Buddy. Pack of 3 — ₹1,099. pawxpress.in."
+### Script B7 — "The new flatmate."
+**Format:** Slice-of-life narrative · **Length:** 30s · **Filmed by:** Creator
+- **Open (0–3s):** *Cat hissing under a bed. Boxes still unpacked.* "When my partner moved in, my cat declared war."
+- **Stake (3–12s):** *Cuts: cat refusing food when partner is in the room · cat scratching the new sofa · partner sitting on floor offering treats, ignored.* "Three weeks. She wouldn't even *look* at him."
+- **Turn (12–17s):** *Partner unboxes Bug Buddy.* "He bought this without telling me. Said: 'I'll be the one who plays with her.'"
+- **Payoff demo (17–26s):** Partner drops Bug Buddy → cat sneaks out, eyes locked → first pounce → cuts to cat *sleeping next to partner* a week later.
+- **Proof + CTA (26–30s):** *"Bug Buddy → pawxpress.in. Code **FIRSTBUY**. 10% off."*
+- **On-screen text:** "Cat tax is paid in pounces 🐾"
 
 ---
 
-### Script B9 — "Day 1 vs Day 30 with Bug Buddy."
-**Format:** Transformation Reel · **Length:** 25s · **Filmed by:** Creator
-- **Hook (0–3s):** Split-screen text: *"Day 1 vs Day 30."*
-- **Day 1 (3–10s):** Cat lying flat. Owner: "She slept 19 hours a day."
-- **Day 30 (10–20s):** Same cat — leaner, alert, mid-pounce on Bug Buddy. Owner: "Now she actually wakes me up to play."
-- **Proof (20–23s):** *"4.7★ · 1,000+ pet parents"*
-- **CTA (23–25s):** "Bug Buddy → pawxpress.in. Code **FIRSTBUY**."
+### Script B8 — "Mom thought I was crazy."
+**Format:** Generational humour · **Length:** 28s · **Filmed by:** Creator
+- **Open (0–3s):** *Mom on a video call, squinting.* "*Beta*, you spent ₹449 on a *fake bug*?"
+- **Stake (3–10s):** *Creator to camera, deadpan.* "She thinks pet toys are 'paisa barbaad'. She gave me ₹50 of jhumka string when I adopted my cat."
+- **Turn (10–14s):** "I called her back two hours later."
+- **Payoff demo (14–24s):** *Phone propped on shelf, video call still going. Mom watches as cat does three full pounces on Bug Buddy.* Mom, slowly: "*Arre, ye toh sach mein bug jaisa hai.*" Then: "Get one for *meri* Tuffy too."
+- **Proof + CTA (24–28s):** *"Bug Buddy. Pack of 3 → ₹1,099. pawxpress.in. **FIRSTBUY**."*
 
 ---
 
-### Script B10 — "Working from home with a cat is impossible. Until this."
-**Format:** Relatable Reel · **Length:** 20s · **Filmed by:** Owner
-- **Hook (0–3s):** *Owner on a Zoom call, cat walks across keyboard.* "Working from home with a cat is impossible."
-- **Setup (3–6s):** "Until this."
-- **Demo (6–16s):** Drop Bug Buddy in next room → cat sprints away → owner finishes call in peace → end with cat asleep, exhausted.
-- **CTA (16–20s):** "Bug Buddy. ₹449. pawxpress.in. **FIRSTBUY** for 10% off."
+### Script B9 — "Day 1 vs Day 90." (Adoption story)
+**Format:** Transformation arc · **Length:** 35s · **Filmed by:** Creator
+- **Open (0–3s):** *Phone-shot vertical clip. A scared kitten in the corner of a shelter cage.* On-screen: *"Day 1."*
+- **Stake (3–14s):** *First week home: kitten under sofa. Owner sliding food in.* "She wouldn't come out. Wouldn't play. The shelter said her last home returned her — said she was 'broken.'"
+- **Turn (14–20s):** "I read that play is how cats decide they're safe. I needed something *small* — nothing scary. So I bought this."
+- **Payoff demo (20–30s):** Day 14 — first cautious paw at Bug Buddy. Day 30 — full chase. Day 90 — same cat sprawled, claiming the centre of the bed, *finally home*.
+- **Proof + CTA (30–35s):** *"Bug Buddy. Approved by Pets. ₹449 → pawxpress.in. **FIRSTBUY** = 10% off."*
+- **On-screen text:** "Not broken. Just bored. 🐾"
 
 ---
 
-## 5. Windmill Wand Toy — 10 Ad Scripts
-
-> Voice across all 10: bonding, playful, "this is your 5-minute ritual with your cat". Slightly more emotional than Bug Buddy.
-
----
-
-### Script W1 — "Why is my cat staring at the ceiling fan?"
-**Format:** Observational Reel · **Length:** 22s · **Filmed by:** Owner
-- **Hook (0–3s):** *Cat on a chair, eyes locked upward.* "Why is my cat staring at the ceiling fan?"
-- **Setup (3–8s):** "She's bored. Indoor cats need 'birds' to chase."
-- **Demo (8–18s):** Pull out Windmill Wand → spin it slowly above cat → cat *explodes* into the air, full backflip.
-- **CTA (18–22s):** "Windmill Wand. ₹410. Only on pawxpress.in."
+### Script B10 — "The 11am meeting."
+**Format:** WFH micro-drama · **Length:** 30s · **Filmed by:** Owner
+- **Open (0–3s):** *Laptop screen. Calendar reminder pings: "Client review — 11:00."* Owner panicked-whispering: "She's gonna ruin this for me."
+- **Stake (3–12s):** *Cat walks across keyboard. Mutes the call. Sits on the spacebar. Knocks over chai.* "Last week she stepped on 'leave meeting' during my appraisal."
+- **Turn (12–17s):** *Owner reaches into a drawer. Pulls out Bug Buddy.* "I don't bribe my cat. I redirect her."
+- **Payoff demo (17–26s):** Bug Buddy goes on the floor in the next room. Cat *vanishes* from the desk in a streak. Cuts to: meeting goes great. Cat asleep, exhausted, in the hallway.
+- **Proof + CTA (26–30s):** *"Bug Buddy. ₹449. pawxpress.in. **FIRSTBUY** for 10% off your first order."*
+- **On-screen text:** "Promotion: secured 🐾"
 
 ---
 
-### Script W2 — "If your cat wakes you up at 3am — this is for you."
-**Format:** Pain-point Reel · **Length:** 20s · **Filmed by:** Creator
-- **Hook (0–3s):** *Dark room, phone says 3:02 AM, cat meowing on chest.* "If your cat wakes you up at 3am…"
-- **Setup (3–6s):** "…play with her at 9pm with this."
-- **Demo (6–16s):** Evening light, Windmill Wand swooping → cat leaping → cuts to cat passed out at 10pm → owner sleeping peacefully.
-- **CTA (16–20s):** "Windmill Wand → pawxpress.in. **FIRSTBUY** = 10% off."
+## 5. Windmill Wand Toy — 10 Ad Scripts (Story-Driven)
+
+> The Windmill is the *bonding* product. Bug Buddy is for when you're not there; Windmill is for when you are. Stories should land on a human moment, not a feature. Voice: warm, slow, a little vulnerable, with one moment of real laughter or quiet.
 
 ---
 
-### Script W3 — "5 minutes with this = a whole day of nap."
-**Format:** Promise Reel · **Length:** 18s · **Filmed by:** Owner
-- **Hook (0–3s):** Text overlay: *"5 minutes = a full day of nap."*
-- **Demo (3–13s):** Quick-cut wand play sequence (jumps, twists, full sprints, panting) → cut to cat in deep sleep loaf.
-- **Proof (13–16s):** *"4.7★ · 1,000+ pet parents · ₹410"*
-- **CTA (16–18s):** "Windmill Wand → pawxpress.in"
+### Script W1 — "The window cat."
+**Format:** Observational narrative · **Length:** 30s · **Filmed by:** Owner
+- **Open (0–3s):** *Wide shot. Cat at a window, completely still, watching pigeons on a ledge across the street.* "She watches them every morning. For an hour. Sometimes more."
+- **Stake (3–12s):** *Slow cuts: cat's tail flicking · cat's pupils dilating · pigeons flying away · cat's whole body deflating.* "She'll never catch one. She knows. I know. We just sit here."
+- **Turn (12–18s):** *Owner pulls out Windmill Wand from a drawer.* "So I brought a bird *to* her."
+- **Payoff demo (18–26s):** Wand spins, dips like a sparrow → cat detonates from the windowsill → full vertical leap, mid-air bat. Owner laughs out loud.
+- **Proof + CTA (26–30s):** *"Windmill Wand. ₹410 on pawxpress.in. **FIRSTBUY** for 10% off."*
+- **On-screen text:** "She finally caught one 🐦"
 
 ---
 
-### Script W4 — "Exhausted of being the only bird in the house?"
-**Format:** Brand-line Reel · **Length:** 20s · **Filmed by:** Founder
-- **Hook (0–3s):** *Founder, deadpan, flapping arms in front of cat.* "Exhausted of being the only bird in the house?"
-- **Setup (3–7s):** "Same. Meet the Windmill Wand."
-- **Demo (7–16s):** Hand off wand, sit back, sip chai while cat goes feral on it.
-- **CTA (16–20s):** "₹410 only on pawxpress.in. **FIRSTBUY** for 10% off."
+### Script W2 — "The 9 pm ritual."
+**Format:** Habit story · **Length:** 30s · **Filmed by:** Creator
+- **Open (0–3s):** *Wall clock: 9:00 PM. Cat sitting at the door of the bedroom, staring at the wand on the dresser.* "She started reminding me."
+- **Stake (3–12s):** *Cuts: cat tapping her paw on the wand · cat sitting in the wand drawer · cat refusing to eat dinner until we play.* "I didn't notice when it became a *thing*. But now if I miss 9pm — she's offended for the whole night."
+- **Turn (12–17s):** *Owner laughs, sits on floor, picks up Windmill.* "Okay madam. Birds time."
+- **Payoff demo (17–26s):** 60 seconds of golden-hour wand play. Cat in pure flow. Both happy. Cuts to cat asleep, paw on owner's foot.
+- **Proof + CTA (26–30s):** *"Windmill Wand → pawxpress.in. ₹410. **FIRSTBUY** = 10% off."*
+- **On-screen text:** "9pm. Every night. 🐾"
 
 ---
 
-### Script W5 — "I'm Pawxpress's founder. Here's why I built this toy."
-**Format:** Founder authority · **Length:** 30s · **Filmed by:** Founder
-- **Hook (0–3s):** "I'm the founder of Pawxpress. Here's why I built this toy."
-- **Setup (3–14s):** "Most wand toys mimic bugs. But indoor cats *crave* birds — aerial prey. So we designed a windmill that flies, dips, and catches air the way a sparrow does."
-- **Demo (14–24s):** Slow-mo wand demo → cat doing full vertical leap.
-- **Proof (24–28s):** *"Pet-safe. Pet-tested. Approved by 1,000+ pet parents."*
-- **CTA (28–30s):** "Windmill Wand → pawxpress.in"
+### Script W3 — "I forgot how to play."
+**Format:** Adult confessional · **Length:** 35s · **Filmed by:** Creator
+- **Open (0–3s):** *Creator on a couch, soft light, cat curled at the other end.* "Somewhere between my first job and my second, I forgot how to play."
+- **Stake (3–14s):** *Cuts: phone in bed · laptop till 2am · scrolling, scrolling · cat looking at her hopefully, then looking away.* "I'd talk to her. Feed her. But play was something I always 'didn't have time for.' Adult brain."
+- **Turn (14–20s):** *Pulls Windmill out of a Pawxpress box.* "This thing made me sit on the floor. I haven't sat on the floor in months."
+- **Payoff demo (20–30s):** Honest, lo-fi wand play. Creator giggling for real. Cat doing a back-flip. Both panting.
+- **Proof + CTA (30–35s):** *"Windmill Wand. ₹410. pawxpress.in. **FIRSTBUY** = 10% off."*
+- **On-screen text:** "Therapy. With wings. 🐦"
 
 ---
 
-### Script W6 — "Vets say cats need 20 minutes of hunting practice a day."
-**Format:** Stat-led Reel · **Length:** 25s · **Filmed by:** Creator
-- **Hook (0–3s):** *Bold text on screen.* "Vets say cats need 20 mins of hunting a day."
-- **Setup (3–9s):** "Without it: weight gain, anxiety, 3am zoomies. With it: a calm, happy cat."
-- **Demo (9–20s):** Owner doing wand session — laughing, cat going wild — set to upbeat audio.
-- **CTA (20–25s):** "Windmill Wand. ₹410. pawxpress.in. **FIRSTBUY** for 10% off."
+### Script W4 — "The only bird in the house."
+**Format:** Founder, deadpan-into-warm · **Length:** 25s · **Filmed by:** Founder
+- **Open (0–3s):** *Founder in his living room, flapping his arms slowly above his cat. Cat watches, unimpressed.* "I have done this every evening for two years."
+- **Stake (3–10s):** *Quick montage: founder making 'pew pew' noises · founder out of breath · cat slowly turning her back to him.* "Turns out I am a *very* bad bird."
+- **Turn (10–14s):** *Founder reaches off-screen. Pulls up Windmill Wand.* "So I built a better one."
+- **Payoff demo (14–22s):** First spin. Cat snaps to attention. Full leap. Founder sitting on floor, finally exhaling. "Retired."
+- **Proof + CTA (22–25s):** *"Windmill Wand. ₹410 on pawxpress.in. **FIRSTBUY** for 10% off."*
 
 ---
 
-### Script W7 — "The toy that turns a lazy cat into a ninja."
-**Format:** Transformation Reel · **Length:** 20s · **Filmed by:** Creator
-- **Hook (0–3s):** *Cat doing nothing.* Text: *"My cat, for 8 years."*
-- **Setup (3–6s):** "Then I bought this."
-- **Demo (6–16s):** Wand reveal → rapid-fire montage of jumps, twists, mid-air bats → cat panting proudly.
-- **CTA (16–20s):** "Windmill Wand → pawxpress.in"
+### Script W5 — "The prototype on my desk." (Founder build story)
+**Format:** Long-form founder · **Length:** 45s · **Filmed by:** Founder
+- **Open (0–3s):** *Hand opening a drawer. Inside: 6 ugly windmill prototypes — paper, plastic, wire.* "Six versions. None of them worked."
+- **Stake (3–18s):** *B-roll: founder testing each one with his cat. Cat boredly walks away from #1, #2, #3. Bites #4 and ignores it.* "I didn't want to make another wand toy. India already has 200. I wanted one that made my cat *jump* — vertically. Because that's what hunting birds actually is."
+- **Turn (18–26s):** *Version 7. Lighter, with windmill blades that catch air on the dip.* "Then I weighed the blades right. Cat saw it for the first time."
+- **Payoff demo (26–38s):** Cat doing a 4-foot vertical leap. Founder, off-camera: "First time, every time."
+- **Proof + CTA (38–45s):** *"Windmill Wand. Designed in India. Pet-safe. ₹410. pawxpress.in. **FIRSTBUY** for 10% off."*
 
 ---
 
-### Script W8 — "I bought 12 wand toys before this one."
-**Format:** Comparison Reel · **Length:** 25s · **Filmed by:** Creator
-- **Hook (0–3s):** *Pile of dead/broken wand toys on floor.* "I bought twelve. None lasted."
-- **Setup (3–10s):** Pick up each, drop it: "Snapped. Bent. Cat got bored. Cat got bored. Cat got bored."
-- **Demo (10–20s):** Pull out Windmill Wand → cat reaction shot — fully locked in for 5+ minutes.
-- **CTA (20–25s):** "Windmill Wand. ₹410. pawxpress.in. **FIRSTBUY** = 10% off."
+### Script W6 — "Cleo, age 14."
+**Format:** Senior cat story · **Length:** 35s · **Filmed by:** Creator
+- **Open (0–3s):** *Slow zoom on a sleepy senior tabby curled in a sunspot.* "Cleo is 14. We thought her playing days were behind her."
+- **Stake (3–14s):** *Cuts: Cleo refusing a laser pointer · Cleo sleeping through a feather wave · vet saying she needs movement for her joints.* "The vet said: any movement counts. But she wouldn't move."
+- **Turn (14–19s):** *Granddaughter (10 years old) hands grandma the Windmill. Grandma laughs.* "My granddaughter said: try the bird."
+- **Payoff demo (19–30s):** Slow, gentle wand circles. Cleo's eyes locking. Then a *small* — but real — pounce. Grandma claps once. Cleo does it *again*.
+- **Proof + CTA (30–35s):** *"Windmill Wand. Gentle enough for senior cats. ₹410 on pawxpress.in. **FIRSTBUY**."*
+- **On-screen text:** "Cleo just remembered she's a hunter. 🐾"
 
 ---
 
-### Script W9 — "My cat broke 3 wands. Then I tried this one."
-**Format:** UGC durability story · **Length:** 22s · **Filmed by:** Creator
-- **Hook (0–3s):** *Holding up two snapped wand toys.* "My cat broke three wands."
-- **Setup (3–8s):** "She's small. She's also a menace."
-- **Demo (8–18s):** Switch to Windmill Wand → cat goes full attack, wand survives, cat satisfied → owner: "Still standing."
-- **CTA (18–22s):** "Windmill Wand → pawxpress.in"
+### Script W7 — "Six months."
+**Format:** Shy rescue story · **Length:** 35s · **Filmed by:** Creator
+- **Open (0–3s):** *Calendar with 6 months crossed off. Cat hiding behind a curtain in every shot.* "Six months. She wouldn't let me touch her."
+- **Stake (3–14s):** *Cuts: food bowl placed at distance · cat eating only when owner left the room · owner sitting on the floor, hand out, getting nothing.* "I rescued her from a parking lot. I read every article. Nothing worked. I thought I'd just be the human who feeds her, forever."
+- **Turn (14–20s):** *Wand placed on the floor. Owner steps away. Cat watches.* "I left this on the floor. Walked away. Didn't even look."
+- **Payoff demo (20–30s):** Cat creeps out → swats once → looks at owner → swats again → owner *finally* allowed to lift the wand → first session of real play. Cat purring at the end.
+- **Proof + CTA (30–35s):** *"Windmill Wand → pawxpress.in. ₹410. **FIRSTBUY** for 10% off."*
+- **On-screen text:** "Day 184. We played. 🐦"
 
 ---
 
-### Script W10 — "60 seconds of bonding with my cat."
-**Format:** Emotional Reel · **Length:** 25s · **Filmed by:** Creator
-- **Hook (0–3s):** *Soft music, owner sitting on the floor.* "I get 60 seconds of real bonding with my cat. This is how."
-- **Demo (3–18s):** Slow-mo wand play, cat eyes locked, owner laughing, cat doing happy chirps — *quiet, warm, real*.
-- **Proof (18–22s):** *"Approved by Pets · 4.7★ · 1,000+ pet parents"*
-- **CTA (22–25s):** "Windmill Wand. ₹410. Only on pawxpress.in. Code **FIRSTBUY** for 10% off."
+### Script W8 — "Whose cat is she?"
+**Format:** Couple's story · **Length:** 30s · **Filmed by:** Creator
+- **Open (0–3s):** *Two adults sitting on opposite ends of a couch. Cat between them, choosing neither.* "She's *my* cat. He insists she's *his*."
+- **Stake (3–12s):** *Cuts: him slipping her treats · her brushing the cat at night · both whispering 'who's the favourite' to the cat · cat ignoring both equally.* "We've been fighting about this for a year and a half. She refuses to settle it."
+- **Turn (12–17s):** *He pulls out Windmill. She sits on the floor with him. Cat between them, paying attention for the first time.* "We made a rule. We play together."
+- **Payoff demo (17–26s):** Both holding the wand, taking turns. Cat going wild for both. End shot: cat sleeps on the wand, between the two of them.
+- **Proof + CTA (26–30s):** *"Windmill Wand. ₹410. pawxpress.in. **FIRSTBUY** for 10% off."*
+- **On-screen text:** "Joint custody, secured 🐾"
+
+---
+
+### Script W9 — "Three wands."
+**Format:** Durability story with arc · **Length:** 28s · **Filmed by:** Creator
+- **Open (0–3s):** *Creator holding up three snapped wand toys, looking exhausted.* "She broke three. In two months."
+- **Stake (3–12s):** *Cuts: cat dragging a broken wand around like a trophy · creator gluing one back together · creator giving up.* "She's three kilos. She fights like she's twelve. I started thinking — okay, she's just a wand-killer."
+- **Turn (12–17s):** *Pawxpress unboxing. Hands assembling Windmill.* "One more try. ₹410. Last chance."
+- **Payoff demo (17–25s):** Full attack from the cat. Wand survives. Cat panting, satisfied. Wand still spinning. Creator squinting at the camera: "Six weeks. Still alive."
+- **Proof + CTA (25–28s):** *"Windmill Wand → pawxpress.in. **FIRSTBUY**."*
+
+---
+
+### Script W10 — "60 seconds."
+**Format:** Quiet emotional ritual · **Length:** 30s · **Filmed by:** Creator
+- **Open (0–3s):** *Soft music. Owner sitting on the floor in a quiet room, alone. Cat enters frame slowly.* "I get sixty seconds. That's it. That's all I have for myself most days."
+- **Stake (3–12s):** *Cuts: owner's phone face-down · laptop closed · the rest of the house dark · just this lamp, this rug, this cat.* "Between the work calls and the dishes and the bills — sixty seconds. Just us."
+- **Turn (12–16s):** *Picks up the Windmill. Cat's eyes go wide.* "This is the part where I forget the rest."
+- **Payoff demo (16–26s):** Slow-mo. Wand floats. Cat leaps. Owner laughs — real, soft, unguarded. Cat curls into her lap at the end, panting happily.
+- **Proof + CTA (26–30s):** *"Windmill Wand. ₹410. pawxpress.in. **FIRSTBUY** for 10% off."*
+- **On-screen text:** "60 seconds is enough. 🐾"
 
 ---
 
