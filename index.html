@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shree Guru Enterprise — Paints, Waterproofing, Stone Plaster, Wall Paneling</title>
+<meta name="description" content="Shree Guru Enterprise — authorized paint dealer offering premium paints, waterproofing solutions, decorative stone plastering, and interior wall paneling. Trusted finishes for homes and commercial projects." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0e12;
+    --bg-soft:#11141a;
+    --panel:#161a22;
+    --line:rgba(255,255,255,0.08);
+    --text:#e9ecf1;
+    --muted:#9aa3b0;
+    --brand:#ff6a3d;        /* paint orange */
+    --brand-2:#ffb347;      /* warm */
+    --accent:#4cc2ff;       /* waterproof blue */
+    --stone:#b89272;        /* stone */
+    --green:#3ddc97;
+    --radius:16px;
+    --shadow:0 30px 60px -20px rgba(0,0,0,.55), 0 8px 20px -10px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{max-width:1200px;margin:0 auto;padding:0 24px}
+  .display{font-family:'Playfair Display',serif;font-weight:700;letter-spacing:-.02em}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    backdrop-filter:saturate(140%) blur(14px);
+    background:rgba(12,14,18,0.65);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+  .logo-mark{
+    width:34px;height:34px;border-radius:10px;
+    background:conic-gradient(from 200deg,var(--brand),var(--brand-2),var(--accent),var(--brand));
+    box-shadow:0 6px 18px rgba(255,106,61,.35);
+    position:relative;overflow:hidden;
+  }
+  .logo-mark::after{
+    content:"";position:absolute;inset:6px;border-radius:7px;background:#0c0e12;
+  }
+  .logo span b{color:var(--brand)}
+  nav ul{display:flex;gap:28px;list-style:none}
+  nav a{font-size:14px;color:#cfd4dc;transition:color .2s}
+  nav a:hover{color:var(--brand)}
+  .nav-cta{
+    padding:10px 18px;border-radius:999px;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    color:#1a0f08;font-weight:600;font-size:14px;
+    box-shadow:0 8px 20px rgba(255,106,61,.35);
+    transition:transform .2s, box-shadow .2s;
+  }
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(255,106,61,.45)}
+  .menu-btn{display:none;background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;padding:140px 0 100px;overflow:hidden;
+    background:
+      radial-gradient(900px 500px at 80% 10%,rgba(255,106,61,.18),transparent 60%),
+      radial-gradient(800px 500px at 0% 100%,rgba(76,194,255,.12),transparent 60%),
+      var(--bg);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 12px;border:1px solid var(--line);border-radius:999px;
+    font-size:12px;color:#cfd4dc;background:rgba(255,255,255,.03);
+    margin-bottom:22px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(61,220,151,.18)}
+  h1.hero-title{
+    font-size:clamp(38px,5.4vw,68px);line-height:1.05;margin-bottom:22px;
+  }
+  h1.hero-title em{font-style:normal;background:linear-gradient(120deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-sub{font-size:18px;color:#b8c0cc;max-width:560px;margin-bottom:32px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;
+    font-weight:600;font-size:15px;cursor:pointer;border:0;transition:all .2s;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#1a0f08;box-shadow:0 10px 28px rgba(255,106,61,.35)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(255,106,61,.45)}
+  .btn-ghost{background:rgba(255,255,255,.04);border:1px solid var(--line);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+  .stats{display:flex;gap:36px;flex-wrap:wrap}
+  .stat strong{display:block;font-family:'Playfair Display',serif;font-size:28px;color:#fff}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  /* hero visual */
+  .hero-visual{
+    position:relative;height:520px;border-radius:24px;
+    background:
+      linear-gradient(135deg,rgba(255,106,61,.18),rgba(76,194,255,.12)),
+      var(--panel);
+    border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;
+  }
+  .swatch{
+    position:absolute;border-radius:18px;box-shadow:0 16px 36px rgba(0,0,0,.45);
+    border:1px solid rgba(255,255,255,.08);
+  }
+  .swatch.s1{top:30px;left:30px;width:160px;height:200px;background:linear-gradient(180deg,#ff6a3d,#c83a14);transform:rotate(-6deg)}
+  .swatch.s2{top:70px;right:40px;width:180px;height:230px;background:linear-gradient(180deg,#4cc2ff,#1d6fa1);transform:rotate(7deg)}
+  .swatch.s3{bottom:60px;left:80px;width:170px;height:210px;background:linear-gradient(180deg,#b89272,#7a5a3f);transform:rotate(4deg)}
+  .swatch.s4{bottom:40px;right:60px;width:150px;height:190px;background:linear-gradient(180deg,#1f2937,#0b1220);transform:rotate(-8deg)}
+  .swatch::after{
+    content:"";position:absolute;left:14px;right:14px;bottom:14px;height:36px;border-radius:8px;
+    background:rgba(0,0,0,.35);backdrop-filter:blur(4px);
+  }
+  .swatch .lbl{
+    position:absolute;left:22px;bottom:24px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:rgba(255,255,255,.92);font-weight:600;z-index:2;
+  }
+  .floating-card{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    background:rgba(22,26,34,.85);backdrop-filter:blur(10px);
+    border:1px solid var(--line);border-radius:14px;padding:14px 18px;
+    display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);
+    z-index:3;
+  }
+  .floating-card .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#1a0f08;font-weight:700}
+  .floating-card small{display:block;color:var(--muted);font-size:11px}
+  .floating-card strong{font-size:14px}
+
+  /* ---------- BRAND STRIP ---------- */
+  .brands{padding:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-soft)}
+  .brand-row{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  .brand-row span{font-size:13px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .brand-list{display:flex;gap:36px;flex-wrap:wrap;align-items:center}
+  .brand-list b{font-family:'Playfair Display',serif;font-size:20px;color:#cfd4dc;opacity:.85;transition:opacity .2s}
+  .brand-list b:hover{opacity:1;color:#fff}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:110px 0;position:relative}
+  .section-head{text-align:center;max-width:680px;margin:0 auto 60px}
+  .section-head .eyebrow{margin-bottom:16px}
+  .section-head h2{font-size:clamp(30px,3.4vw,46px);line-height:1.1;margin-bottom:14px}
+  .section-head p{color:#b8c0cc;font-size:17px}
+
+  /* services */
+  .services{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .service{
+    position:relative;padding:32px 26px;border-radius:var(--radius);
+    background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));
+    border:1px solid var(--line);overflow:hidden;transition:all .3s;
+  }
+  .service::before{
+    content:"";position:absolute;inset:-1px;border-radius:var(--radius);
+    background:linear-gradient(135deg,transparent,transparent);
+    -webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
+    -webkit-mask-composite:xor;mask-composite:exclude;padding:1px;pointer-events:none;
+    transition:background .3s;
+  }
+  .service:hover{transform:translateY(-6px);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02))}
+  .service:hover::before{background:linear-gradient(135deg,var(--brand),transparent 60%)}
+  .svc-ic{
+    width:54px;height:54px;border-radius:14px;display:grid;place-items:center;margin-bottom:22px;
+    font-size:26px;
+  }
+  .s-paint .svc-ic{background:linear-gradient(135deg,#ff6a3d,#ffb347);color:#1a0f08}
+  .s-water .svc-ic{background:linear-gradient(135deg,#4cc2ff,#1d6fa1);color:#02151f}
+  .s-stone .svc-ic{background:linear-gradient(135deg,#b89272,#7a5a3f);color:#1a120a}
+  .s-panel .svc-ic{background:linear-gradient(135deg,#3ddc97,#1f8a6c);color:#04241a}
+  .service h3{font-size:20px;margin-bottom:10px}
+  .service p{color:#b0b8c4;font-size:14.5px;margin-bottom:18px}
+  .service ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .service li{font-size:13.5px;color:#cfd4dc;display:flex;align-items:center;gap:8px}
+  .service li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand)}
+
+  /* ---------- ABOUT ---------- */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .about-art{
+    position:relative;height:480px;border-radius:24px;border:1px solid var(--line);
+    background:
+      radial-gradient(400px 300px at 30% 30%,rgba(255,106,61,.25),transparent 70%),
+      radial-gradient(400px 300px at 80% 80%,rgba(76,194,255,.18),transparent 70%),
+      var(--panel);
+    overflow:hidden;box-shadow:var(--shadow);
+  }
+  .paint-drip{
+    position:absolute;top:0;left:0;right:0;height:60%;
+    background:linear-gradient(180deg,#ff6a3d 0%,#ff6a3d 60%,transparent 100%);
+    clip-path:polygon(0 0,100% 0,100% 70%,92% 95%,86% 70%,78% 100%,70% 75%,60% 95%,52% 72%,44% 100%,34% 78%,24% 96%,16% 72%,8% 100%,0 72%);
+    opacity:.85;
+  }
+  .paint-drip.b{
+    top:auto;bottom:0;left:0;right:0;height:50%;
+    background:linear-gradient(0deg,#4cc2ff 0%,#4cc2ff 60%,transparent 100%);
+    clip-path:polygon(0 100%,100% 100%,100% 30%,92% 5%,86% 30%,78% 0,70% 25%,60% 5%,52% 28%,44% 0,34% 22%,24% 4%,16% 28%,8% 0,0 28%);
+    opacity:.65;
+  }
+  .badge-card{
+    position:absolute;left:24px;bottom:24px;background:rgba(12,14,18,.85);backdrop-filter:blur(12px);
+    border:1px solid var(--line);padding:18px 22px;border-radius:14px;display:flex;align-items:center;gap:14px;
+  }
+  .badge-card .num{font-family:'Playfair Display',serif;font-size:34px;color:var(--brand)}
+  .about h2{font-size:clamp(30px,3.4vw,44px);margin-bottom:18px}
+  .about p{color:#b8c0cc;margin-bottom:18px;font-size:16px}
+  .features{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+  .feature{
+    padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.03);
+    border:1px solid var(--line);display:flex;gap:12px;align-items:flex-start;
+  }
+  .feature .check{
+    flex-shrink:0;width:24px;height:24px;border-radius:8px;background:rgba(255,106,61,.15);
+    color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:13px;
+  }
+  .feature b{display:block;font-size:14px;margin-bottom:2px}
+  .feature span{font-size:12.5px;color:var(--muted)}
+
+  /* ---------- PROCESS ---------- */
+  .process-section{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .process{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+  .step{padding:28px 22px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line);position:relative}
+  .step .num{
+    font-family:'Playfair Display',serif;font-size:42px;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    line-height:1;margin-bottom:14px;
+  }
+  .step h4{font-size:17px;margin-bottom:8px}
+  .step p{color:#a8b0bc;font-size:14px}
+
+  /* ---------- GALLERY ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:220px;gap:16px}
+  .tile{
+    position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+    background:var(--panel);cursor:pointer;transition:transform .3s;
+  }
+  .tile:hover{transform:scale(1.02)}
+  .tile.tall{grid-row:span 2}
+  .tile .gfx{position:absolute;inset:0}
+  .tile .cap{
+    position:absolute;left:18px;bottom:16px;right:18px;z-index:2;
+    color:#fff;font-weight:600;font-size:15px;
+  }
+  .tile .cap small{display:block;color:rgba(255,255,255,.7);font-weight:400;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+  .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.85));z-index:1}
+  .g1 .gfx{background:linear-gradient(135deg,#ff6a3d,#7a2d12)}
+  .g2 .gfx{background:linear-gradient(135deg,#4cc2ff,#0f3a55)}
+  .g3 .gfx{background:linear-gradient(135deg,#b89272,#3e2d1c),repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 4px,transparent 4px 12px);background-blend-mode:overlay}
+  .g4 .gfx{background:linear-gradient(135deg,#3ddc97,#0c4630)}
+  .g5 .gfx{background:linear-gradient(135deg,#ffd166,#a86b00)}
+  .g6 .gfx{background:linear-gradient(135deg,#9b6cff,#3b1d7a)}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testis{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .testi{
+    padding:28px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line);
+    position:relative;
+  }
+  .testi .quote{font-family:'Playfair Display',serif;font-size:60px;color:var(--brand);line-height:.5;position:absolute;top:30px;right:24px;opacity:.4}
+  .testi p{color:#cfd4dc;font-size:15px;margin-bottom:18px}
+  .testi .who{display:flex;align-items:center;gap:12px}
+  .avi{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#1a0f08;background:linear-gradient(135deg,var(--brand),var(--brand-2))}
+  .who b{display:block;font-size:14px}
+  .who span{font-size:12.5px;color:var(--muted)}
+  .stars{color:#ffd166;font-size:13px;margin-bottom:10px;letter-spacing:2px}
+
+  /* ---------- CTA ---------- */
+  .cta-band{
+    position:relative;padding:80px 40px;border-radius:24px;
+    background:
+      radial-gradient(500px 300px at 0% 0%,rgba(255,255,255,.18),transparent 60%),
+      linear-gradient(135deg,#ff6a3d,#ffb347);
+    color:#1a0f08;overflow:hidden;text-align:center;
+  }
+  .cta-band h3{font-family:'Playfair Display',serif;font-size:clamp(28px,3vw,40px);margin-bottom:10px;color:#1a0f08}
+  .cta-band p{margin-bottom:24px;color:#3a1f0e}
+  .cta-band .btn-primary{background:#1a0f08;color:#ffb347;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+  .cta-band .btn-primary:hover{background:#000}
+
+  /* ---------- CONTACT ---------- */
+  .contact{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:start}
+  .contact-info{padding:32px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line)}
+  .info-row{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px dashed var(--line)}
+  .info-row:last-child{border-bottom:0}
+  .info-ic{
+    flex-shrink:0;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    background:rgba(255,106,61,.12);color:var(--brand);font-size:18px;
+  }
+  .info-row b{display:block;font-size:14px;margin-bottom:2px}
+  .info-row span{color:var(--muted);font-size:13.5px}
+  form.contact-form{padding:32px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line)}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .field.full{grid-column:1/-1}
+  .field label{font-size:13px;color:#cfd4dc}
+  .field input,.field select,.field textarea{
+    padding:12px 14px;border-radius:10px;border:1px solid var(--line);
+    background:rgba(255,255,255,.02);color:#fff;font:inherit;font-size:14px;
+    transition:border-color .2s,background .2s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--brand);background:rgba(255,106,61,.05);
+  }
+  .field textarea{resize:vertical;min-height:110px}
+  .form-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap;gap:14px}
+  .form-foot small{color:var(--muted);font-size:12.5px}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line);background:#08090d;padding:60px 0 30px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+  .foot-grid h5{font-size:14px;margin-bottom:16px;letter-spacing:.06em;text-transform:uppercase;color:#cfd4dc}
+  .foot-grid p,.foot-grid a{color:#9aa3b0;font-size:14px;display:block;margin-bottom:8px;transition:color .2s}
+  .foot-grid a:hover{color:var(--brand)}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;flex-wrap:wrap;gap:12px}
+  .socials{display:flex;gap:10px}
+  .socials a{
+    width:36px;height:36px;border-radius:10px;border:1px solid var(--line);
+    display:grid;place-items:center;color:#cfd4dc;
+  }
+  .socials a:hover{background:var(--brand);color:#1a0f08;border-color:var(--brand)}
+
+  /* ---------- WhatsApp float ---------- */
+  .wa-float{
+    position:fixed;right:22px;bottom:22px;z-index:60;
+    width:58px;height:58px;border-radius:50%;
+    background:#25D366;color:#fff;display:grid;place-items:center;
+    box-shadow:0 14px 30px rgba(37,211,102,.4);
+    transition:transform .2s;
+  }
+  .wa-float:hover{transform:scale(1.08)}
+
+  /* ---------- ANIMATIONS ---------- */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    nav ul{display:none}
+    .menu-btn{display:block}
+    .hero{padding:120px 0 60px}
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .hero-visual{height:420px}
+    .services{grid-template-columns:1fr 1fr}
+    .about{grid-template-columns:1fr}
+    .about-art{height:380px;order:-1}
+    .process{grid-template-columns:1fr 1fr}
+    .gallery{grid-template-columns:1fr 1fr}
+    .testis{grid-template-columns:1fr}
+    .contact{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:560px){
+    section{padding:80px 0}
+    .services{grid-template-columns:1fr}
+    .process{grid-template-columns:1fr}
+    .gallery{grid-template-columns:1fr;grid-auto-rows:180px}
+    .form-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .stats{gap:20px}
+    .stat strong{font-size:24px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header>
+  <div class="container nav">
+    <a href="#" class="logo" aria-label="Shree Guru Enterprise home">
+      <span class="logo-mark"></span>
+      <span>Shree <b>Guru</b> Enterprise</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#work">Our Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="nav-cta">Get a Free Quote</a>
+    <button class="menu-btn" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <div class="eyebrow"><span class="dot"></span> Authorized Dealer · Asian Paints · Berger · Birla</div>
+      <h1 class="display hero-title">Walls that <em>last</em>. Finishes that <em>speak</em>.</h1>
+      <p class="hero-sub">Premium paints, expert waterproofing, decorative stone plaster and modern interior wall paneling — delivered by craftsmen who treat every project like their own home.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Book a Site Visit →</a>
+        <a href="#services" class="btn btn-ghost">Explore Services</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>15+</strong><span>Years of experience</span></div>
+        <div class="stat"><strong>1,200+</strong><span>Projects completed</span></div>
+        <div class="stat"><strong>50+</strong><span>Skilled craftsmen</span></div>
+        <div class="stat"><strong>4.9★</strong><span>Customer rating</span></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal" aria-hidden="true">
+      <div class="swatch s1"><span class="lbl">Terra Glow</span></div>
+      <div class="swatch s2"><span class="lbl">Ocean Mist</span></div>
+      <div class="swatch s3"><span class="lbl">Sandstone</span></div>
+      <div class="swatch s4"><span class="lbl">Midnight</span></div>
+      <div class="floating-card">
+        <div class="ic">★</div>
+        <div>
+          <small>Trusted since 2009</small>
+          <strong>Premium quality finishes</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BRANDS ===================== -->
+<div class="brands">
+  <div class="container brand-row">
+    <span>Authorized dealer for</span>
+    <div class="brand-list">
+      <b>Asian Paints</b>
+      <b>Berger</b>
+      <b>Nerolac</b>
+      <b>Birla White</b>
+      <b>Dr. Fixit</b>
+      <b>JK Cement</b>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SERVICES ===================== -->
+<section id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dot"></span> What we do</div>
+      <h2 class="display">Four crafts. One trusted team.</h2>
+      <p>From the first coat of primer to the last polish on stone — we handle every detail so your walls look beautiful and stay protected for years.</p>
+    </div>
+    <div class="services">
+      <div class="service s-paint reveal">
+        <div class="svc-ic">🎨</div>
+        <h3>Paints & Coatings</h3>
+        <p>Premium interior & exterior paints from top brands, applied with the right primers and tools.</p>
+        <ul>
+          <li>Royale, Apex, Weather Coat</li>
+          <li>Texture & metallic finishes</li>
+          <li>Anti-fungal & low-VOC options</li>
+          <li>Color consultation included</li>
+        </ul>
+      </div>
+      <div class="service s-water reveal">
+        <div class="svc-ic">💧</div>
+        <h3>Waterproofing</h3>
+        <p>End leakage, dampness and seepage with proven solutions backed by manufacturer warranty.</p>
+        <ul>
+          <li>Terrace & roof waterproofing</li>
+          <li>Bathroom & wet-area sealing</li>
+          <li>External wall coating</li>
+          <li>Crack injection & repair</li>
+        </ul>
+      </div>
+      <div class="service s-stone reveal">
+        <div class="svc-ic">🪨</div>
+        <h3>Stone Plastering</h3>
+        <p>Authentic stone-textured exteriors and accent walls — natural look, weather-resistant finish.</p>
+        <ul>
+          <li>Sandstone & slate textures</li>
+          <li>Italian marble plaster</li>
+          <li>Custom color blends</li>
+          <li>Premium pre-mixed mortars</li>
+        </ul>
+      </div>
+      <div class="service s-panel reveal">
+        <div class="svc-ic">🏠</div>
+        <h3>Interior Wall Paneling</h3>
+        <p>Modern PVC, WPC, fluted and louvered panels for living rooms, offices, and feature walls.</p>
+        <ul>
+          <li>Fluted & louvered designs</li>
+          <li>Wood, marble & metallic looks</li>
+          <li>Acoustic & moisture-resistant</li>
+          <li>Quick, dust-free installation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about" style="padding-top:40px">
+  <div class="container about">
+    <div class="about-art reveal">
+      <div class="paint-drip"></div>
+      <div class="paint-drip b"></div>
+      <div class="badge-card">
+        <div class="num">15+</div>
+        <div>
+          <b>Years of trust</b>
+          <span style="color:var(--muted);font-size:12.5px">Family-run since 2009</span>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow"><span class="dot"></span> About us</div>
+      <h2 class="display">Local roots. Premium standards.</h2>
+      <p>What started as a small paint shop has grown into a complete wall-finishing partner for homeowners, builders and architects. We sell what we use, and we use what we'd put on our own walls.</p>
+      <p>Our team handles supply, surface prep, application and finishing — all under one roof. No middlemen, no surprises, no shortcuts.</p>
+      <div class="features">
+        <div class="feature"><div class="check">✓</div><div><b>Genuine products</b><span>Direct from authorized depots</span></div></div>
+        <div class="feature"><div class="check">✓</div><div><b>Trained crew</b><span>Brand-certified applicators</span></div></div>
+        <div class="feature"><div class="check">✓</div><div><b>On-time delivery</b><span>Daily site supervision</span></div></div>
+        <div class="feature"><div class="check">✓</div><div><b>Written warranty</b><span>Up to 10 years on waterproofing</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROCESS ===================== -->
+<section id="process" class="process-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dot"></span> How we work</div>
+      <h2 class="display">A simple, transparent process</h2>
+      <p>From first call to final polish — here's what to expect when you work with us.</p>
+    </div>
+    <div class="process">
+      <div class="step reveal"><div class="num">01</div><h4>Free site visit</h4><p>We measure, inspect surface conditions and understand your vision — no charge, no pressure.</p></div>
+      <div class="step reveal"><div class="num">02</div><h4>Detailed quote</h4><p>Itemized estimate with brands, quantities and timelines. What you see is what you pay.</p></div>
+      <div class="step reveal"><div class="num">03</div><h4>Skilled execution</h4><p>Surface prep, primer, application — done by trained crew with daily supervision and clean-up.</p></div>
+      <div class="step reveal"><div class="num">04</div><h4>Walkthrough & warranty</h4><p>Final inspection with you, written warranty card, and free touch-up visit at 30 days.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GALLERY ===================== -->
+<section id="work">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dot"></span> Recent projects</div>
+      <h2 class="display">Finishes you can feel</h2>
+      <p>A glimpse of homes, offices and showrooms where our paint, plaster and panels brought walls to life.</p>
+    </div>
+    <div class="gallery">
+      <div class="tile g1 tall reveal"><div class="gfx"></div><div class="cap"><small>Exterior · Stone Plaster</small>3-BHK Villa, Civil Lines</div></div>
+      <div class="tile g2 reveal"><div class="gfx"></div><div class="cap"><small>Waterproofing</small>Rooftop, Sector 22</div></div>
+      <div class="tile g3 reveal"><div class="gfx"></div><div class="cap"><small>Italian Plaster</small>Showroom, MG Road</div></div>
+      <div class="tile g4 tall reveal"><div class="gfx"></div><div class="cap"><small>Interior Paint</small>Apartment, Rohini</div></div>
+      <div class="tile g5 reveal"><div class="gfx"></div><div class="cap"><small>Wall Paneling</small>Office, Cyber Hub</div></div>
+      <div class="tile g6 reveal"><div class="gfx"></div><div class="cap"><small>Fluted Panels</small>Living Room, Greater Kailash</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section style="padding-top:40px">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dot"></span> What clients say</div>
+      <h2 class="display">Trusted by homeowners & builders</h2>
+    </div>
+    <div class="testis">
+      <div class="testi reveal">
+        <span class="quote">"</span>
+        <div class="stars">★★★★★</div>
+        <p>Got my entire bungalow painted plus terrace waterproofing. Two monsoons later — zero leaks, finish still looks fresh. Honest pricing too.</p>
+        <div class="who"><div class="avi">RK</div><div><b>Rajesh Kumar</b><span>Homeowner, Sector 14</span></div></div>
+      </div>
+      <div class="testi reveal">
+        <span class="quote">"</span>
+        <div class="stars">★★★★★</div>
+        <p>The fluted wall paneling in our office turned out stunning. Installation was clean and finished in just two days. Highly recommend.</p>
+        <div class="who"><div class="avi">PS</div><div><b>Priya Sharma</b><span>Architect, Aarna Designs</span></div></div>
+      </div>
+      <div class="testi reveal">
+        <span class="quote">"</span>
+        <div class="stars">★★★★★</div>
+        <p>Used them for 8 of our project handovers. Reliable supply, skilled team and they always meet the timeline. Our go-to finishing partner.</p>
+        <div class="who"><div class="avi">AV</div><div><b>Ankit Verma</b><span>Builder, Skyline Developers</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA BAND ===================== -->
+<section style="padding-top:0">
+  <div class="container">
+    <div class="cta-band reveal">
+      <h3>Ready to refresh your walls?</h3>
+      <p>Book a free site visit — we'll bring color cards, samples and a transparent estimate.</p>
+      <a href="#contact" class="btn btn-primary">Get my free quote →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dot"></span> Get in touch</div>
+      <h2 class="display">Tell us about your wall.</h2>
+      <p>Drop your details and we'll call you within the same day with a clear plan and estimate.</p>
+    </div>
+    <div class="contact">
+      <div class="contact-info reveal">
+        <div class="info-row">
+          <div class="info-ic">📍</div>
+          <div><b>Visit our showroom</b><span>Shop 12, Main Market Road,<br/>Near Hanuman Mandir, Your City</span></div>
+        </div>
+        <div class="info-row">
+          <div class="info-ic">📞</div>
+          <div><b>Call us</b><span>+91 98XXX 12345<br/>+91 99XXX 67890</span></div>
+        </div>
+        <div class="info-row">
+          <div class="info-ic">✉</div>
+          <div><b>Email</b><span>hello@shreeguruenterprise.in</span></div>
+        </div>
+        <div class="info-row">
+          <div class="info-ic">⏰</div>
+          <div><b>Open hours</b><span>Mon – Sat · 9:00 AM – 8:30 PM<br/>Sunday · 10:00 AM – 4:00 PM</span></div>
+        </div>
+      </div>
+      <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+        <div class="form-grid">
+          <div class="field"><label for="n">Your name</label><input id="n" name="name" required placeholder="Anil Mehta"/></div>
+          <div class="field"><label for="p">Phone number</label><input id="p" name="phone" required placeholder="+91 98XXX 12345"/></div>
+          <div class="field full"><label for="e">Email (optional)</label><input id="e" name="email" type="email" placeholder="you@example.com"/></div>
+          <div class="field"><label for="s">Service needed</label>
+            <select id="s" name="service" required>
+              <option value="">Select a service…</option>
+              <option>Paints & Coatings</option>
+              <option>Waterproofing</option>
+              <option>Stone Plastering</option>
+              <option>Interior Wall Paneling</option>
+              <option>Multiple / Not sure</option>
+            </select>
+          </div>
+          <div class="field"><label for="a">Approx. area</label><input id="a" name="area" placeholder="e.g. 1200 sq ft"/></div>
+          <div class="field full"><label for="m">Tell us about your project</label><textarea id="m" name="message" placeholder="Walls / rooms involved, surface condition, preferred timeline…"></textarea></div>
+        </div>
+        <div class="form-foot">
+          <small>We respond within a few hours · No spam, ever.</small>
+          <button type="submit" class="btn btn-primary">Send enquiry →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="margin-bottom:14px">
+          <span class="logo-mark"></span>
+          <span>Shree <b style="color:var(--brand)">Guru</b> Enterprise</span>
+        </div>
+        <p style="color:#9aa3b0;max-width:320px">Authorized paint dealer & wall-finishing specialists. Paint, waterproofing, stone plaster and interior paneling — under one trusted roof.</p>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <a href="#services">Paints & Coatings</a>
+        <a href="#services">Waterproofing</a>
+        <a href="#services">Stone Plastering</a>
+        <a href="#services">Wall Paneling</a>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <a href="#about">About us</a>
+        <a href="#process">Our process</a>
+        <a href="#work">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h5>Visit</h5>
+        <p>Shop 12, Main Market Road</p>
+        <p>+91 98XXX 12345</p>
+        <p>hello@shreeguruenterprise.in</p>
+        <div class="socials" style="margin-top:14px">
+          <a href="#" aria-label="WhatsApp">W</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">f</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Shree Guru Enterprise. All rights reserved.</span>
+      <span>Crafted with care · GST 09XXXXXXXX1ZA</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/919800000000" class="wa-float" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M20.52 3.48A11.93 11.93 0 0 0 12.04 0C5.5 0 .2 5.3.2 11.84c0 2.09.55 4.13 1.6 5.93L0 24l6.39-1.68a11.83 11.83 0 0 0 5.65 1.44h.01c6.54 0 11.84-5.3 11.84-11.84 0-3.16-1.23-6.13-3.37-8.44Zm-8.48 18.2h-.01a9.83 9.83 0 0 1-5.01-1.37l-.36-.21-3.79 1 1.01-3.69-.23-.38a9.84 9.84 0 0 1-1.51-5.21c0-5.43 4.42-9.85 9.86-9.85 2.63 0 5.1 1.03 6.96 2.89a9.78 9.78 0 0 1 2.89 6.96c0 5.44-4.43 9.86-9.81 9.86Zm5.4-7.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.11 4.51.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
+</a>
+
+<script>
+  // mobile menu
+  const menuBtn=document.querySelector('.menu-btn');
+  const navUl=document.querySelector('nav ul');
+  menuBtn?.addEventListener('click',()=>{
+    if(navUl.style.display==='flex'){navUl.style.display=''}
+    else{
+      Object.assign(navUl.style,{display:'flex',position:'absolute',top:'72px',left:'0',right:'0',background:'rgba(12,14,18,0.97)',flexDirection:'column',padding:'20px 24px',gap:'18px',borderBottom:'1px solid var(--line)'});
+    }
+  });
+
+  // reveal on scroll
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // form
+  function handleSubmit(e){
+    e.preventDefault();
+    const f=e.target;
+    const btn=f.querySelector('button[type="submit"]');
+    const old=btn.textContent;
+    btn.textContent='Sending…';btn.disabled=true;
+    setTimeout(()=>{
+      btn.textContent='✓ Enquiry sent — we\'ll call you soon';
+      f.reset();
+      setTimeout(()=>{btn.textContent=old;btn.disabled=false},3500);
+    },800);
+  }
+</script>
+</body>
+</html>
